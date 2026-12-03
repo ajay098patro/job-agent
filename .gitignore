@@ -2,16 +2,9 @@
 # Git Ignore Configuration - Job Search & Application Automation Engine
 # =============================================================================
 
-# --- Playwright & Browser Automation Artifacts ---
-_pw-output/
-.playwright-mcp/
-.playwright/
+# --- Browser Automation Artifacts ---
 test-results/
-playwright-report/
 blob-report/
-playwright-trace/
-playwright/.cache/
-PlaywrightProfile/
 storage-state.json
 *.cookies
 
@@ -103,6 +96,8 @@ session.json
 !**/cv/variants/.gitkeep
 **/cv/variants/temp_*/
 **/cv/out/temp_*/
+**/cv/pwc/build/
+**/cv/pwc/*.pdf
 
 # --- Environment Variables, Secrets & Local Overrides ---
 .env
@@ -114,6 +109,8 @@ session.json
 credentials.json
 token.json
 profile.local.json
+portfolio/profile.json
+ops-data/companion-chat.md
 mcp_config.json
 mcp_config.local.json
 .mcp.json

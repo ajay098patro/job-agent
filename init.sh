@@ -23,14 +23,15 @@ if command -v node >/dev/null 2>&1; then
         WARNINGS=$((WARNINGS + 1))
     fi
 else
-    echo "[WARNING] Node.js not found in PATH. Install Node.js v22+ (required for Playwright MCP via npx)."
+    echo "[WARNING] Node.js not found in PATH. Install Node.js v22+ (recommended; used by some tooling)."
     WARNINGS=$((WARNINGS + 1))
 fi
 
-if command -v npx >/dev/null 2>&1; then
-    echo "[OK] npx detected: $(npx -v 2>/dev/null || echo 'available')"
+# 2b. Check browse (the browser interface every agent uses)
+if command -v browse >/dev/null 2>&1; then
+    echo "[OK] browse detected: $(browse --version 2>/dev/null || echo 'installed')"
 else
-    echo "[WARNING] npx not found in PATH. Install npm/Node.js for @playwright/mcp."
+    echo "[WARNING] browse not found. Install it with: curl -fsSL https://opencode.ai/browse/install | bash"
     WARNINGS=$((WARNINGS + 1))
 fi
 
@@ -70,13 +71,13 @@ else
 fi
 
 # 5. Ensure runtime directories exist
-mkdir -p "$REPO_ROOT/job-skill/data" "$REPO_ROOT/job-skill/cv/out" "$REPO_ROOT/_pw-output"
+mkdir -p "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio/cv"
 
 # 6. Check / Initialize SQLite Database
-DB_PATH="$REPO_ROOT/job-skill/data/career.sqlite"
-SCHEMA_PATH="$REPO_ROOT/job-skill/schema.sql"
+DB_PATH="$REPO_ROOT/ops-data/career.sqlite"
+SCHEMA_PATH="$REPO_ROOT/ops-data/schema.sql"
 if [ ! -f "$DB_PATH" ]; then
-    echo "[INFO] Initializing new SQLite database from job-skill/schema.sql..."
+    echo "[INFO] Initializing new SQLite database from ops-data/schema.sql..."
     if command -v sqlite3 >/dev/null 2>&1; then
         sqlite3 "$DB_PATH" < "$SCHEMA_PATH"
     elif command -v node >/dev/null 2>&1; then
@@ -89,15 +90,15 @@ if [ ! -f "$DB_PATH" ]; then
     fi
     echo "[OK] career.sqlite created and schema applied."
 else
-    echo "[OK] SQLite database exists: job-skill/data/career.sqlite"
+    echo "[OK] SQLite database exists: ops-data/career.sqlite"
 fi
 
 # 7. Ensure profile.json exists
-PROFILE_PATH="$REPO_ROOT/job-skill/profile.json"
+PROFILE_PATH="$REPO_ROOT/portfolio/profile.json"
 if [ ! -f "$PROFILE_PATH" ]; then
     echo "[NOTICE] No candidate profile detected. Copying profile.template.json..."
-    cp "$REPO_ROOT/job-skill/profile.template.json" "$PROFILE_PATH"
-    echo "[INFO] Created job-skill/profile.json. Please edit with candidate truth details."
+    cp "$REPO_ROOT/portfolio/profile.template.json" "$PROFILE_PATH"
+    echo "[INFO] Created portfolio/profile.json. Please edit with candidate truth details."
 fi
 
 # Display active candidate
@@ -115,59 +116,32 @@ echo "[OK] Active Candidate Profile: $ACTIVE_CANDIDATE"
 # 8. Verify Master CV exists
 if [ -n "$CV_PATH" ] && [ -f "$REPO_ROOT/$CV_PATH" ]; then
     echo "[OK] Master CV verified: $CV_PATH"
-elif [ -f "$REPO_ROOT/job-skill/cv/Ajay_Patro_CV.pdf" ]; then
-    echo "[OK] Master CV verified: job-skill/cv/Ajay_Patro_CV.pdf"
+elif [ -f "$REPO_ROOT/portfolio/cv/Ajay_Patro_CV.pdf" ]; then
+    echo "[OK] Master CV verified: portfolio/cv/Ajay_Patro_CV.pdf"
 else
-    echo "[WARNING] Master CV not found at job-skill/cv/Ajay_Patro_CV.pdf."
+    echo "[WARNING] Master CV not found at portfolio/cv/Ajay_Patro_CV.pdf."
     WARNINGS=$((WARNINGS + 1))
 fi
 
-# 9. Verify single-source architecture (no redundant duplicate folders)
-mkdir -p "$REPO_ROOT/.agents/skills"
-if [ ! -L "$REPO_ROOT/.agents/skills/job-skill" ]; then
-    if [ -d "$REPO_ROOT/.agents/skills/job-skill" ]; then
-        rm -rf "$REPO_ROOT/.agents/skills/job-skill"
-    fi
-    ln -s ../../job-skill "$REPO_ROOT/.agents/skills/job-skill"
-fi
-echo "[OK] Unified workspace verified: single folder architecture active (.agents/skills/job-skill -> job-skill/)"
-
-# 10. Generate local gitignored mcp_config.json for this Linux workspace
-PROFILE_DIR="$HOME/.config/BraveSoftware/Brave-Browser/PlaywrightProfile"
-PW_OUTPUT_DIR="$REPO_ROOT/_pw-output"
-LOCAL_MCP="$REPO_ROOT/mcp_config.json"
-
-cat > "$LOCAL_MCP" <<EOF
-{
-  "mcpServers": {
-    "playwright": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "@playwright/mcp@0.0.83",
-        "--browser=chromium",
-        "--executable-path=$BRAVE_BIN",
-        "--user-data-dir=$PROFILE_DIR",
-        "--no-sandbox",
-        "--allow-unrestricted-file-access",
-        "--output-dir=$PW_OUTPUT_DIR"
-      ]
-    }
-  }
-}
-EOF
-echo "[OK] Generated local MCP config: mcp_config.json (gitignored)"
-
-MCP_FOUND=0
-for cfg in "$HOME/.gemini/antigravity/mcp_config.json" "$HOME/.gemini/config/mcp_config.json"; do
-    if [ -f "$cfg" ]; then
-        MCP_FOUND=1
-        echo "[OK] Global Antigravity MCP config found: $cfg"
-    fi
+# 9. Verify single-source layout (AGENTS.md policy, ops-data state, portfolio assets)
+for d in "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio" "$REPO_ROOT/portfolio/cv"; do
+    [ -d "$d" ] || { echo "[WARNING] Missing directory: $d"; WARNINGS=$((WARNINGS + 1)); }
 done
-if [ "$MCP_FOUND" -eq 0 ]; then
-    echo "[INFO] No Antigravity mcp_config.json detected in ~/.gemini/antigravity/ or ~/.gemini/config/."
-    echo "       Copy or merge $LOCAL_MCP into your Antigravity MCP settings."
+echo "[OK] Layout verified: AGENTS.md + ops-data/ (state) + portfolio/ (profile & CV)"
+
+# 10. Verify the workspace config (agents live in .opencode/agents/, browse is configured globally)
+OPENCODE_CFG="$REPO_ROOT/opencode.json"
+if [ -f "$OPENCODE_CFG" ]; then
+    echo "[OK] Workspace config present: opencode.json (default_agent = orchestrator)"
+else
+    printf '{\n  "$schema": "https://opencode.ai/config.json",\n  "default_agent": "orchestrator"\n}\n' > "$OPENCODE_CFG"
+    echo "[OK] Generated workspace config: opencode.json"
+fi
+if [ -d "$REPO_ROOT/.opencode/agents" ]; then
+    echo "[OK] Agents present: $(ls "$REPO_ROOT/.opencode/agents"/*.md 2>/dev/null | wc -l) definitions"
+else
+    echo "[WARNING] Missing .opencode/agents directory"
+    WARNINGS=$((WARNINGS + 1))
 fi
 
 echo
@@ -180,7 +154,7 @@ fi
 echo "==================================================="
 echo
 echo "Useful commands:"
-echo "  Database inspection:  sqlite3 \"job-skill/data/career.sqlite\" \".tables\""
+echo "  Database inspection:  sqlite3 \"ops-data/career.sqlite\" \".tables\""
 echo "  Run validation suite: npm run validate"
 echo "  Operational rules:    AGENTS.md"
 echo

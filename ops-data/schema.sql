@@ -5,11 +5,16 @@ CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 INSERT OR IGNORE INTO settings(key, value) VALUES
  ('paused','0'), ('cooldown_until',''), ('approval_mode','none'),
  ('fit_threshold','50'), ('apply_outside_india','0'), ('mail_account',''),
- ('cap_connect','9999'), ('cap_message','9999'), ('cap_apply_naukri','35'),
- ('cap_apply_linkedin','25'), ('cap_apply_instahyre','15'),
- ('cap_apply_portal','40'), ('cap_apply_indeed','15'), ('cap_apply_iimjobs','10'),
- ('cap_apply_hirist','10'), ('cap_apply_foundit','10'), ('cap_apply_shine','10'),
- ('cap_apply_wellfound','10'), ('cap_email','9999');
+ ('cap_connect','200'), ('cap_message','50'), ('cap_reply','50'), ('cap_apply_naukri','35'),
+  ('cap_apply_linkedin','25'), ('cap_apply_instahyre','0'),
+ ('cap_apply_portal','0'), ('cap_apply_indeed','15'), ('cap_apply_iimjobs','0'),
+  ('cap_apply_hirist','0'), ('cap_apply_foundit','0'), ('cap_apply_shine','0'),
+  ('cap_apply_wellfound','0'), ('cap_email','25'),
+  ('linkedin_discovery_checkpoint_name','Pruthvi Sonawane'),
+  ('linkedin_discovery_checkpoint_url','https://www.linkedin.com/in/pruthvi-sonawane-856176186'),
+  ('linkedin_discovery_checkpoint_company','Citi'),
+  ('linkedin_discovery_checkpoint_title','Senior Data Engineer'),
+  ('linkedin_discovery_checkpoint_connection_date','2026-11-28');
 
 CREATE TABLE IF NOT EXISTS companies (
   id INTEGER PRIMARY KEY,
@@ -23,6 +28,58 @@ CREATE TABLE IF NOT EXISTS companies (
   link_checked_at TEXT,
   active INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0,1)),
   notes TEXT
+);
+
+CREATE TABLE IF NOT EXISTS sources (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  domain TEXT NOT NULL UNIQUE,
+  careers_url TEXT,
+  source_type TEXT NOT NULL CHECK (source_type IN ('job_board', 'aggregator', 'direct_ats', 'community', 'referral_portal', 'specialized')),
+  relevance_score INTEGER CHECK (relevance_score BETWEEN 0 AND 100),
+  freshness_score INTEGER CHECK (freshness_score BETWEEN 0 AND 100),
+  accessibility_score INTEGER CHECK (accessibility_score BETWEEN 0 AND 100),
+  uniqueness_score INTEGER CHECK (uniqueness_score BETWEEN 0 AND 100),
+  listing_quality_score INTEGER CHECK (listing_quality_score BETWEEN 0 AND 100),
+  composite_score INTEGER CHECK (composite_score BETWEEN 0 AND 100),
+  yield_status TEXT NOT NULL DEFAULT 'active' CHECK (yield_status IN ('promoted', 'active', 'deprioritized', 'evaluating', 'deprecated')),
+  total_discovered INTEGER NOT NULL DEFAULT 0,
+  total_shortlisted INTEGER NOT NULL DEFAULT 0,
+  total_applied INTEGER NOT NULL DEFAULT 0,
+  last_evaluated_at TEXT,
+  notes TEXT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+
+CREATE INDEX IF NOT EXISTS ix_sources_domain ON sources(domain);
+CREATE INDEX IF NOT EXISTS ix_sources_yield_status ON sources(yield_status);
+
+CREATE TABLE IF NOT EXISTS source_evaluations (
+  id INTEGER PRIMARY KEY,
+  source_id INTEGER NOT NULL REFERENCES sources(id),
+  relevance_score INTEGER NOT NULL,
+  freshness_score INTEGER NOT NULL,
+  accessibility_score INTEGER NOT NULL,
+  uniqueness_score INTEGER NOT NULL,
+  listing_quality_score INTEGER NOT NULL,
+  composite_score INTEGER NOT NULL,
+  yield_decision TEXT NOT NULL CHECK (yield_decision IN ('promote', 'maintain', 'deprioritize', 'deprecate')),
+  findings TEXT NOT NULL,
+  evaluated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+
+CREATE INDEX IF NOT EXISTS ix_source_evaluations_source ON source_evaluations(source_id, evaluated_at);
+
+CREATE TABLE IF NOT EXISTS execution_state (
+  id INTEGER PRIMARY KEY,
+  task_name TEXT NOT NULL UNIQUE,
+  is_running INTEGER NOT NULL DEFAULT 0 CHECK (is_running IN (0,1)),
+  locked_at TEXT,
+  locked_by TEXT,
+  last_started_at TEXT,
+  last_completed_at TEXT,
+  last_status TEXT CHECK (last_status IN ('success', 'failed', 'halted', 'interrupted')),
+  checkpoint_data TEXT
 );
 
 CREATE TABLE IF NOT EXISTS jobs (
@@ -44,7 +101,10 @@ CREATE TABLE IF NOT EXISTS jobs (
   cv_file TEXT,
   discovered_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
   applied_at TEXT,
-  last_checked_at TEXT
+  last_checked_at TEXT,
+  granular_status TEXT,
+  submission_evidence TEXT,
+  source_id INTEGER REFERENCES sources(id)
 );
 
 CREATE TABLE IF NOT EXISTS contacts (
@@ -114,7 +174,13 @@ CREATE UNIQUE INDEX IF NOT EXISTS ux_answers ON answers(question_key, scope, COA
 
 CREATE TABLE IF NOT EXISTS actions (
   id INTEGER PRIMARY KEY,
-  type TEXT NOT NULL CHECK (type IN ('connect','message','apply_naukri','apply_linkedin','apply_instahyre','apply_portal','email')),
+  type TEXT NOT NULL CHECK (type IN (
+    'connect','message','reply','email',
+    'apply_naukri','apply_linkedin','apply_instahyre',
+    'apply_indeed','apply_iimjobs','apply_hirist',
+    'apply_foundit','apply_shine','apply_wellfound',
+    'apply_portal'
+  )),
   ref_table TEXT,
   ref_id INTEGER,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
@@ -218,7 +284,7 @@ INSERT OR IGNORE INTO answers(question_key, patterns, field_type, value, scope, 
  ('current ctc','["current ctc","present ctc","current salary","existing ctc","current compensation"]','number','3.6','always',1,'profile','Lakhs per annum. Convert if the field asks for rupees or monthly. Never confuse with expected CTC.',strftime('%Y-%m-%dT%H:%M:%SZ','now')),
  ('expected ctc','["expected ctc","desired salary","expected salary","salary expectation"]','number','10','always',1,'profile','Lakhs per annum. Use 10 unless a range is accepted (10 to 13). Convert units as the field needs.',strftime('%Y-%m-%dT%H:%M:%SZ','now')),
  ('notice period','["notice period","how soon can you join","joining time"]','text','30 days','always',1,'profile','Choose the option equal to or nearest to 30 days.',strftime('%Y-%m-%dT%H:%M:%SZ','now')),
- ('total experience','["total experience","years of experience","overall experience"]','number','3','always',1,'profile','Years.',strftime('%Y-%m-%dT%H:%M:%SZ','now'));
+ ('total experience','["total experience","years of experience","overall experience"]','number','2.5','always',1,'profile','Years.',strftime('%Y-%m-%dT%H:%M:%SZ','now'));
 
 -- Seeds: starter target companies (careers URLs are filled and verified by the agent in Discover).
 INSERT OR IGNORE INTO companies(name, name_key, priority) VALUES
@@ -229,3 +295,30 @@ INSERT OR IGNORE INTO companies(name, name_key, priority) VALUES
  ('WSP','wsp',3), ('AECOM','aecom',3), ('Arcadis','arcadis',3), ('Stantec','stantec',3), ('Jacobs','jacobs',3),
  ('Mott MacDonald','mott macdonald',3), ('Google','google',3), ('Microsoft','microsoft',3), ('Amazon','amazon',3), ('Uber','uber',3);
 
+-- Seeds: execution state tasks
+INSERT OR IGNORE INTO execution_state (task_name, is_running, last_status, checkpoint_data) VALUES
+ ('vacancy_discovery', 0, 'success', '{"last_query_index": 0, "queries_total": 9}'),
+ ('application_pipeline', 0, 'success', '{"pending_queue_count": 0}'),
+ ('inbox_monitor', 0, 'success', '{"last_sweep_at": null}'),
+ ('source_evaluator', 0, 'success', '{"sources_evaluated": 0}');
+
+-- Seeds: dynamic sources catalog
+INSERT OR IGNORE INTO sources (name, domain, careers_url, source_type, relevance_score, freshness_score, accessibility_score, uniqueness_score, listing_quality_score, composite_score, yield_status, notes) VALUES
+ ('Naukri', 'naukri.com', 'https://www.naukri.com', 'job_board', 92, 90, 95, 85, 88, 90, 'promoted', 'Primary high-volume Indian tech portal. Exceptional for Data Engineer and Python roles.'),
+ ('LinkedIn', 'linkedin.com', 'https://www.linkedin.com/jobs', 'job_board', 95, 95, 70, 90, 90, 88, 'active', 'High signal senior listings; strict rate limits and auth boundaries require manual queue execution.'),
+ ('Instahyre', 'instahyre.com', 'https://www.instahyre.com', 'job_board', 88, 82, 85, 75, 85, 83, 'active', 'Curated mid-to-senior tech opportunities with direct recruiter outreach.'),
+ ('Google Jobs', 'google.com/jobs', 'https://www.google.com/search?ibp=htl;jobs', 'aggregator', 80, 85, 80, 90, 75, 82, 'active', 'Aggregator targeting direct employer portal links. Requires filtering out aggregator intermediaries.'),
+ ('Cutshort', 'cutshort.io', 'https://cutshort.io', 'job_board', 86, 84, 88, 80, 86, 85, 'active', 'AI-driven tech recruitment platform popular with Indian product companies and funded startups.'),
+ ('Wellfound', 'wellfound.com', 'https://wellfound.com/jobs', 'specialized', 82, 80, 80, 85, 84, 82, 'active', 'Specialized for tech startups, high-growth engineering teams, and remote Python/ETL roles.'),
+ ('Hirist', 'hirist.tech', 'https://www.hirist.tech', 'job_board', 85, 80, 82, 78, 82, 81, 'active', 'Dedicated tech portal for analytics, database, and backend software engineering across India.'),
+ ('GetMeReferred', 'getmereferred.com', 'https://getmereferred.com', 'referral_portal', 65, 60, 65, 50, 45, 57, 'deprioritized', 'Aggregator with frequent outdated listings and inflated senior requirements. Evaluated and deprioritized.');
+
+-- Seeds: source evaluations history
+INSERT OR IGNORE INTO source_evaluations (id, source_id, relevance_score, freshness_score, accessibility_score, uniqueness_score, listing_quality_score, composite_score, yield_decision, findings) VALUES
+ (1, 1, 92, 90, 95, 85, 88, 90, 'promote', 'Consistently yields fresh, accessible listings for Python and Data Engineering in India with verified recruiter contacts.'),
+ (2, 2, 95, 95, 70, 90, 90, 88, 'maintain', 'High quality listings, but account security limits require manual queue workflow for connections and applications.'),
+ (3, 8, 65, 60, 65, 50, 45, 57, 'deprioritize', 'Audit of Tekion listing 310 confirmed aggregator re-posts with mismatched senior experience brackets (5-8 yrs) and missing direct ATS links.');
+
+-- Seeds: initial blocklist
+INSERT OR IGNORE INTO blocklist (kind, value_key, reason) VALUES
+ ('company', 'skylarkdrones', 'CAPTCHA on Keka portal, cannot automate');

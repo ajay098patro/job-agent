@@ -1,0 +1,355 @@
+{
+  "description": "High-signal dual-stack search queries to uncover low-competition, high-fit engineering roles across India and Remote.",
+  "signatures": [
+    {
+      "id": "general_data_engineering_etl",
+      "name": "General Data Engineering & ETL",
+      "keywords": [
+        "Data Engineer",
+        "ETL",
+        "Python",
+        "SQL",
+        "Airflow"
+      ],
+      "target_roles": [
+        "Data Engineer",
+        "ETL Developer",
+        "Data Pipeline Engineer",
+        "Analytics Engineer"
+      ],
+      "google_jobs_query": "(\"Data Engineer\" OR \"ETL Developer\" OR \"Data Pipeline Engineer\") (Python OR SQL OR Airflow OR ETL) India",
+      "linkedin_query": "(\"Data Engineer\" OR \"ETL Developer\" OR \"Data Pipeline Engineer\") AND (Python OR SQL OR Airflow OR ETL)",
+      "naukri_skills": [
+        "Data Engineering",
+        "ETL",
+        "Python",
+        "SQL",
+        "Apache Airflow"
+      ],
+      "value_proposition": "Broad role-first search for data engineering and ETL jobs; geospatial skills are a bonus, not a discovery requirement."
+    },
+    {
+      "id": "general_database_postgresql",
+      "name": "General Database & PostgreSQL Engineering",
+      "keywords": [
+        "Database Engineer",
+        "PostgreSQL",
+        "SQL",
+        "Database Developer"
+      ],
+      "target_roles": [
+        "Database Engineer",
+        "PostgreSQL Developer",
+        "SQL Developer",
+        "Database Developer"
+      ],
+      "google_jobs_query": "(\"Database Engineer\" OR \"PostgreSQL Developer\" OR \"Database Developer\") (PostgreSQL OR SQL) India",
+      "linkedin_query": "(\"Database Engineer\" OR \"PostgreSQL Developer\" OR \"Database Developer\") AND (PostgreSQL OR SQL)",
+      "naukri_skills": [
+        "Database Engineering",
+        "PostgreSQL",
+        "SQL",
+        "Query Optimization",
+        "Database Development"
+      ],
+      "value_proposition": "Finds general relational database roles without requiring PostGIS or spatial domain keywords."
+    },
+    {
+      "id": "general_python_backend",
+      "name": "General Python Backend Engineering",
+      "keywords": [
+        "Python",
+        "Backend",
+        "FastAPI",
+        "Django",
+        "REST API"
+      ],
+      "target_roles": [
+        "Python Developer",
+        "Python Backend Developer",
+        "Backend Engineer",
+        "API Developer"
+      ],
+      "google_jobs_query": "(\"Python Developer\" OR \"Python Backend Developer\" OR \"Backend Engineer\") (FastAPI OR Django OR PostgreSQL OR API) India",
+      "linkedin_query": "(\"Python Developer\" OR \"Python Backend Developer\" OR \"Backend Engineer\") AND (FastAPI OR Django OR PostgreSQL OR API)",
+      "naukri_skills": [
+        "Python",
+        "Backend Development",
+        "FastAPI",
+        "Django",
+        "REST API",
+        "PostgreSQL"
+      ],
+      "value_proposition": "Broad Python backend discovery aligned with API, ETL, and relational database experience."
+    },
+    {
+      "id": "spatial_data_engineering",
+      "name": "Spatial Data Engineering & ETL",
+      "keywords": [
+        "GDAL",
+        "Airflow",
+        "Python"
+      ],
+      "target_roles": [
+        "Spatial Data Engineer",
+        "Geospatial Data Engineer",
+        "Data Pipeline Engineer",
+        "Python ETL Developer"
+      ],
+      "google_jobs_query": "\"GDAL\" \"Airflow\" \"Python\" (Hyderabad OR Bengaluru OR Pune OR Remote)",
+      "linkedin_query": "(\"GDAL\" OR \"GeoPandas\") AND \"Airflow\" AND \"Python\"",
+      "naukri_skills": [
+        "GDAL",
+        "Airflow",
+        "Python",
+        "ETL"
+      ],
+      "value_proposition": "Rare combination of distributed ETL pipeline orchestration (Airflow) and low-level spatial translation/raster libraries (GDAL)."
+    },
+    {
+      "id": "spatial_database_engineering",
+      "name": "Spatial Database & Query Optimization",
+      "keywords": [
+        "PostGIS",
+        "PostgreSQL",
+        "Airflow"
+      ],
+      "target_roles": [
+        "Database Engineer",
+        "PostgreSQL Developer",
+        "Data Platform Engineer",
+        "Geodatabase Engineer"
+      ],
+      "google_jobs_query": "\"PostGIS\" \"PostgreSQL\" \"Airflow\" India",
+      "linkedin_query": "\"PostGIS\" AND \"PostgreSQL\" AND (\"Airflow\" OR \"ETL\")",
+      "naukri_skills": [
+        "PostGIS",
+        "PostgreSQL",
+        "Airflow",
+        "Query Optimization"
+      ],
+      "value_proposition": "Deep relational database internals, GiST/B-tree spatial indexing, and automated batch ingestion pipelines."
+    },
+    {
+      "id": "api_iam_integration",
+      "name": "Backend API & Enterprise IAM Integration",
+      "keywords": [
+        "FastAPI",
+        "Keycloak",
+        "OAuth2",
+        "Python"
+      ],
+      "target_roles": [
+        "Backend Developer",
+        "Python Integration Engineer",
+        "API Engineer",
+        "SDE Backend"
+      ],
+      "google_jobs_query": "\"FastAPI\" (\"Keycloak\" OR \"OAuth2\" OR \"OIDC\") \"Python\" India",
+      "linkedin_query": "\"FastAPI\" AND (\"Keycloak\" OR \"OAuth2\" OR \"OpenFGA\") AND \"Python\"",
+      "naukri_skills": [
+        "FastAPI",
+        "Python",
+        "OAuth2",
+        "Keycloak",
+        "Docker"
+      ],
+      "value_proposition": "Production microservice backend integration with enterprise authentication/authorization (Keycloak, APISIX gateway, OpenFGA)."
+    },
+    {
+      "id": "database_reliability_sre",
+      "name": "Database Infrastructure & Reliability (SRE)",
+      "keywords": [
+        "PostgreSQL",
+        "pgBackRest",
+        "Linux",
+        "PITR"
+      ],
+      "target_roles": [
+        "Software Reliability Engineer",
+        "Database Administrator",
+        "Site Reliability Engineer",
+        "Systems Engineer"
+      ],
+      "google_jobs_query": "\"PostgreSQL\" (\"pgBackRest\" OR \"PITR\" OR \"disaster recovery\") \"Linux\" India",
+      "linkedin_query": "\"PostgreSQL\" AND (\"pgBackRest\" OR \"point-in-time recovery\") AND \"Linux\"",
+      "naukri_skills": [
+        "PostgreSQL",
+        "Linux",
+        "Backup and Recovery",
+        "pgBackRest",
+        "Database Administration"
+      ],
+      "value_proposition": "Zero-downtime database maintenance, Point-in-Time Recovery with Cloudflare R2, and multi-node clustering."
+    },
+    {
+      "id": "spatial_infrastructure_platform",
+      "name": "Spatial Platform Infrastructure & Services",
+      "keywords": [
+        "GeoServer",
+        "PostGIS",
+        "Docker",
+        "Martin"
+      ],
+      "target_roles": [
+        "GIS Platform Engineer",
+        "Geospatial Software Engineer",
+        "Product Engineer"
+      ],
+      "google_jobs_query": "(\"GeoServer\" OR \"Martin\") \"PostGIS\" \"Docker\" India",
+      "linkedin_query": "(\"GeoServer\" OR \"vector tiles\") AND \"PostGIS\" AND \"Docker\"",
+      "naukri_skills": [
+        "GeoServer",
+        "PostGIS",
+        "Docker",
+        "Python",
+        "Vector Tiles"
+      ],
+      "value_proposition": "High-throughput vector tile serving, 2-node cluster deployment with automated failover, and OGC web services."
+    }
+  ],
+  "post_signatures": [
+    {
+      "id": "post_general_data_engineering",
+      "name": "General Data Engineering & ETL Hiring Posts",
+      "query": "(\"Data Engineer\" OR \"ETL Developer\" OR \"Data Pipeline Engineer\") AND (\"Python\" OR \"SQL\" OR \"Airflow\" OR \"ETL\") AND (\"resume\" OR \"CV\" OR \"@\" OR \"hiring\")",
+      "sort": "date_posted"
+    },
+    {
+      "id": "post_geospatial_data_engineer",
+      "name": "Geospatial Data Engineering & GIS Hiring Posts",
+      "query": "(\"Data Engineer\" OR \"Python\") AND (\"Geospatial\" OR \"PostGIS\" OR \"GIS\" OR \"GeoPandas\" OR \"QGIS\") AND (\"resume\" OR \"CV\" OR \"@\" OR \"hiring\")",
+      "sort": "date_posted"
+    },
+    {
+      "id": "post_database_engineer",
+      "name": "Database Engineering & SQL Optimization Hiring Posts",
+      "query": "(\"Database Engineer\" OR \"PostgreSQL\" OR \"Data Engineer\") AND (\"SQL\" OR \"ETL\" OR \"Airflow\") AND (\"resume\" OR \"CV\" OR \"@\" OR \"hiring\")",
+      "sort": "date_posted"
+    },
+    {
+      "id": "post_python_backend_engineer",
+      "name": "Python Backend & Data Pipeline Hiring Posts",
+      "query": "(\"Python Developer\" OR \"Backend Engineer\" OR \"FastAPI\") AND (\"PostgreSQL\" OR \"SQL\" OR \"ETL\") AND (\"resume\" OR \"CV\" OR \"@\" OR \"hiring\")",
+      "sort": "date_posted"
+    }
+  ],
+  "ats_source_signatures": {
+    "description": "Source-first discovery: query employer-hosted ATS domains directly instead of aggregators. Replace {role} and {location}. Open the original employer listing, never a syndicated copy.",
+    "domains": [
+      {
+        "ats": "Greenhouse",
+        "host": "job-boards.greenhouse.io",
+        "alt_host": "boards.greenhouse.io"
+      },
+      {
+        "ats": "Lever",
+        "host": "jobs.lever.co"
+      },
+      {
+        "ats": "Ashby",
+        "host": "jobs.ashbyhq.com"
+      },
+      {
+        "ats": "Workday",
+        "host": "myworkdayjobs.com",
+        "note": "Needs a company-specific tenant URL"
+      },
+      {
+        "ats": "Workable",
+        "host": "apply.workable.com"
+      },
+      {
+        "ats": "SmartRecruiters",
+        "host": "jobs.smartrecruiters.com"
+      },
+      {
+        "ats": "iCIMS",
+        "host": "icims.com"
+      },
+      {
+        "ats": "Jobvite",
+        "host": "jobs.jobvite.com"
+      },
+      {
+        "ats": "Recruitee",
+        "host": "recruitee.com"
+      },
+      {
+        "ats": "JazzHR",
+        "host": "applytojob.com"
+      }
+    ],
+    "site_queries": [
+      {
+        "id": "src_data_engineer",
+        "role": "(\"Data Engineer\" OR \"ETL Developer\" OR \"Data Pipeline Engineer\")",
+        "example": "site:jobs.lever.co (\"Data Engineer\" OR \"ETL Developer\") India"
+      },
+      {
+        "id": "src_database_engineer",
+        "role": "(\"Database Engineer\" OR \"PostgreSQL\" OR \"Database Developer\")",
+        "example": "site:job-boards.greenhouse.io (\"Database Engineer\" OR PostgreSQL) India"
+      },
+      {
+        "id": "src_python_backend",
+        "role": "(\"Python Developer\" OR \"Backend Engineer\" OR \"Backend Developer\")",
+        "example": "site:jobs.ashbyhq.com (\"Python Developer\" OR \"Backend Engineer\") India"
+      },
+      {
+        "id": "src_data_platform",
+        "role": "(\"Data Platform\" OR \"Analytics Engineer\" OR \"Airflow\")",
+        "example": "site:apply.workable.com (\"Data Platform\" OR \"Analytics Engineer\") India"
+      }
+    ],
+    "locations": [
+      "Hyderabad",
+      "Bengaluru",
+      "Chennai",
+      "Remote",
+      "India"
+    ],
+    "freshness_tiers": [
+      {
+        "tier": 1,
+        "window": "24-72 hours",
+        "priority": "highest",
+        "rule": "Verify the posted date on the original listing. These are the only roles that go straight into today's shortlist."
+      },
+      {
+        "tier": 2,
+        "window": "3-7 days",
+        "priority": "normal",
+        "rule": "Eligible, but ranked below tier 1."
+      },
+      {
+        "tier": 3,
+        "window": "older than 7 days or no date shown",
+        "priority": "low",
+        "rule": "Label posted date as unknown. Never claim a live listing proves active hiring."
+      }
+    ],
+    "ranking": "Tier 1 first, then technical fit, then tier 2, then tier 3. Deduplicate on jobs.dedupe_key before inserting."
+  },
+  "contact_verification": {
+    "description": "Every prospected contact carries a verification grade. Only graded contacts enter outreach.",
+    "grades": [
+      {
+        "grade": "confirmed",
+        "meaning": "Professional email published on a public profile, official company page, or the hiring post itself.",
+        "outreach": true
+      },
+      {
+        "grade": "likely",
+        "meaning": "Person's current employer and role verified, but the business email is inferred from a published company pattern.",
+        "outreach": true
+      },
+      {
+        "grade": "unknown",
+        "meaning": "Person or address unverified, or only a personal address was found.",
+        "outreach": false
+      }
+    ],
+    "rule": "Never guess or synthesize an address. A contact graded unknown keeps the job in the manual-review list and is skipped for outreach."
+  }
+}

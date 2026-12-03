@@ -1,0 +1,119 @@
+%-------------------------
+% Resume in Latex — PwC spacing template with master evidence
+%------------------------
+\documentclass[letterpaper,10pt]{article}
+\usepackage[margin=0.38in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{latexsym}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\IfFileExists{fontawesome5.sty}{
+  \usepackage{fontawesome5}
+}{
+  \providecommand{\faPhone}{}
+  \providecommand{\faEnvelope}{}
+  \providecommand{\faLinkedin}{}
+  \providecommand{\faGithub}{}
+}
+\usepackage{lmodern}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{itemsep=0pt,topsep=1pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\newcommand{\job}[4]{\textbf{#1}\hfill #2\\\textit{#3}\hfill\textit{#4}\\[-5pt]}
+\begin{document}
+
+\begin{center}
+{\LARGE\textbf{Ajay Kumar Patro}}\\[2pt]
+\small
+\faPhone\ +91 7894464335 \;|\;
+\href{mailto:ajay789patro@outlook.com}{ajay789patro@outlook.com}
+\;|\; \href{https://www.linkedin.com/in/ajay-patro-933659190/}{LinkedIn}
+\;|\; \href{https://github.com/ajay098patro}{github.com/ajay098patro}\\[2pt]
+\textbf{Data Engineer \& Database Engineer \;|\; PostgreSQL, Airflow, Python, PostGIS}
+\end{center}
+
+\section*{Technical Skills}
+\textbf{Languages:} Python, SQL, JavaScript, Bash\\
+\textbf{Databases:} PostgreSQL/PostGIS, MySQL, SQLite; query optimization,
+GiST/B-tree indexing, PITR\\
+\textbf{Data Engineering:} Apache Airflow, Apache Kafka, Debezium (CDC), ETL
+pipelines, spatial SQL, schema design\\
+\textbf{Backend \& Auth:} FastAPI, Django, OAuth2/OIDC, Keycloak, Envoy,
+Open Policy Agent, GeoServer\\
+\textbf{Infrastructure:} Docker, Linux, Nginx, IIS/Tomcat, pgBackRest,
+Cloudflare R2, Git
+
+\section*{Experience}
+\job{GIS Analyst}{Mar 2026 -- Present}{Monarch Surveyors \& Engineering Consultants Ltd}{Nashik, Maharashtra, India}
+\begin{itemize}
+\item Deployed a 2-node \textbf{GeoServer} cluster for a state agency behind
+\textbf{IIS}, \textbf{Tomcat}, \textbf{Keycloak}/OIDC and HTTPS on an
+\textbf{SMB} share over the \textbf{SAN}; wrote a failover script promoting
+either node to primary in 10--20 minutes, inside the 1-hour tolerance.
+\item Designed PostgreSQL/PostGIS backup and recovery from scratch with
+\textbf{pgBackRest} and \textbf{Cloudflare R2}: weekly full backups plus
+\textbf{point-in-time recovery (PITR)} for a $\sim$9\,GB database; adopted by
+the team.
+\item Managed \textbf{PostgreSQL/PostGIS} and \textbf{GeoServer} for a
+multi-tenant land-records platform: spatial schema design, \texttt{.shp}
+ingestion and validation, \texttt{.ecw} to Cloud Optimized GeoTIFF conversion,
+and WMS/WFS publishing.
+\item Fixed geometry, SRID and topology defects in \textbf{PostGIS} and
+debugged spatial SQL, raster rendering and data-sync faults across
+\textbf{PostGIS} and \textbf{GeoServer}.
+\end{itemize}
+
+\job{GIS Solution Implementation Expert}{Apr 2024 -- May 2025}{Lepton Software Export \& Research Pvt. Ltd.}{Pune, Maharashtra, India}
+\begin{itemize}
+\item GOFNMS telecom project: maintained fibre-network records and OTU/IPS
+port mappings, reconciled live OTU/IPS data against the database, and triaged
+length mismatches flagged by \textbf{Enghouse NetDesigner}.
+\item Built Python (\textbf{ArcPy}) automation for daily spatial data
+processing, validation and reporting.
+\end{itemize}
+
+\job{Scientific Intern (C-GARD, NIRDPR)}{Mar 2023 -- Jul 2023}{NIRD \& PR NERC}{Guwahati, Assam}
+\begin{itemize}
+\item Maintained and validated geospatial datasets for infrastructure
+development planning, including ground assessments aligned with
+\textbf{RADFI 2017}.
+\item Delivered \textbf{Yuktadhara--Bhuvan Portal} tutorials to field officers
+across Assam and Meghalaya, and served as secondary reviewer for an
+ISBN-published C-GARD research volume.
+\end{itemize}
+
+\section*{Projects}
+\textbf{CDC-Driven Cache Invalidation Pipeline (In Progress)}
+\begin{itemize}
+\item \textbf{Apache Airflow}-orchestrated pipeline where \textbf{Debezium}
+streams \textbf{PostgreSQL} WAL changes into \textbf{Apache Kafka}, and
+consumers invalidate cached reads on write events so services never serve
+stale data.
+\end{itemize}
+\textbf{OSM Scalable Backfill \& Entity-Partitioned Ingestion Pipeline}
+\begin{itemize}
+\item Airflow DAGs backfill OpenStreetMap data through Overpass with rate
+limiting and exponential backoff, stage raw payloads in SQLite (JSON1), then
+load entity-partitioned PostgreSQL/PostGIS tables keyed on canonical OSM IDs
+for efficient GiST/B-tree access.
+\end{itemize}
+
+\section*{Education}
+\textbf{Central University of Karnataka} \hfill Nov 2021 -- Aug 2023\\
+\textit{M.Sc. in Applied Geography \& Geoinformatics} \hfill Kalaburagi, India
+
+\section*{Certifications}
+\begin{itemize}
+\item \href{https://cs50.harvard.edu/certificates/7ba41367-a931-47cb-ac47-ccba96f4048d}{\textbf{CS50 Python Certificate}} --- Harvard's OCW CS50 \hfill 2023--2024
+\item \href{https://cs50.harvard.edu/certificates/0f4666c7-f10d-430c-92e9-933fb996e84f}{\textbf{CS50 SQL Certificate}} --- Harvard's OCW CS50 \hfill 2025
+\item \textbf{Apache Airflow Fundamentals \& DAG Authoring} --- Astronomer \hfill In progress
+\end{itemize}
+
+\end{document}

@@ -52,9 +52,9 @@
     "smartrecruiters.com"
   ],
   "cv": {
-    "master_tex": "job-skill/cv/master.tex",
+    "master_tex": "portfolio/cv/master.tex",
     "existing_pdf": "cv/resume.pdf",
-    "output_dir": "job-skill/cv/out",
+    "output_dir": "portfolio/cv/out",
     "output_filename": "CV.pdf"
   },
   "personal_line_max_words": 25,

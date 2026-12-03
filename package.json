@@ -5,8 +5,8 @@
   "private": true,
   "scripts": {
     "init": "bash ./init.sh",
-    "cv:build": "python3 job-skill/cv/build_variants.py",
-    "validate": "bash ./job-skill/test_validation.sh"
+    "cv:build": "python3 portfolio/cv/build_cv.py",
+    "validate": "bash ./ops-data/test_validation.sh"
   },
   "keywords": [
     "job-search",
