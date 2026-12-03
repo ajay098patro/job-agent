@@ -107,11 +107,12 @@
 ## 6. Multi-Platform Job Application Protocol, LinkedIn External Link Mandate & Limit Failover
 - **LinkedIn Dual-Route Evaluation (Easy Apply + External Job Links)**:
   - Process LinkedIn Easy Apply openings under Topic 1.
-  - Treat external ATS links as research-only under the attached playbook: inspect the original listing, read the complete JD, deduplicate, shortlist and draft; never apply, upload the CV or submit from Topic 2.
-- **LinkedIn Limit Detection & Immediate Failover**: When LinkedIn displays *"We limit daily submissions to maintain quality and prevent bots"*, or when Easy Apply modals fail to open due to account caps, halt LinkedIn Easy Apply for the day and continue Naukri/Indeed applications; ATS external links remain research-only.
+  - Treat external ATS links as research-first under the attached playbook: inspect the original listing, read the complete JD, deduplicate, shortlist and draft. Do not apply during research.
+  - After Ajay explicitly approves the exact researched role (title, company, location/requisition and URL), the orchestrator may hand it to the ATS application phase. That phase reserves `apply_portal`, uses only the master CV, prefills truthfully, and verifies submission evidence.
+- **LinkedIn Limit Detection & Immediate Failover**: When LinkedIn displays *"We limit daily submissions to maintain quality and prevent bots"*, or when Easy Apply modals fail to open due to account caps, halt LinkedIn Easy Apply for the day and continue Naukri/Indeed applications. An ATS role still requires exact-role approval before application.
 - **Execution Order**:
   1. **Naukri First**: Process matching applications on Naukri.com across Data Engineering, Database Engineering, Python Backend, and PostGIS openings.
-  2. **LinkedIn external links / Direct ATS**: Run the attached source-first research workflow only. Never apply, upload or submit through ATS portals.
+   2. **LinkedIn external links / Direct ATS**: Run source-first research. Apply only after Ajay explicitly approves the exact researched role; unapproved roles remain research-only.
 - **Dedicated Tab Rule**: Always open dedicated tabs (`await context.newPage()`) and close them when finished.
 
 ## 7. Hard Reject Roles & Qualification Gates
@@ -159,10 +160,10 @@
 - **Hard Gate**: Never finish a run without presenting both the manual application queue and the mentorship queue so the candidate can immediately act.
 
 ## 10. Queued Job Opening & Prefill Protocol
-- **Mandatory Prefill for Queued Board Jobs**: Every active-board job placed into the manual application queue (`status = 'needs_input'` or `granular_status = 'awaiting_user_info' / 'awaiting_authorization'`) MUST be actively opened, inspected, and 100% prefilled by the agent before handing off. ATS Topic 2 is research-only and never creates application queue items.
+- **Mandatory Prefill for Queued Jobs**: Every active-board or explicitly authorized ATS job placed into the manual application queue (`status = 'needs_input'` or `granular_status = 'awaiting_user_info' / 'awaiting_authorization'`) MUST be actively opened, inspected, and 100% prefilled by the agent before handing off. Unapproved ATS research never creates an application queue item.
 - **Dedicated Tab per Queued Role**: For jobs in the manual application queue (`granular_status = 'awaiting_user_info'`), open a dedicated browser tab (`await context.newPage()`) for each actionable job application URL.
-- **Maximum Autonomous Prefill**: For active native-board applications only, fill candidate data truthfully and attach only the master `Ajay_Patro_CV.pdf`. ATS Topic 2 never fills, uploads or submits an application.
-- **ATS Research Hand-Off**: For ATS research blockers, report the original listing URL, exact blocker and contact/draft status. Do not navigate to an application sign-in screen or ask the user to submit from Topic 2.
+- **Maximum Autonomous Prefill**: For native-board applications and explicitly authorized ATS applications, fill candidate data truthfully and attach only the master `Ajay_Patro_CV.pdf`. Never type passwords or OTPs; use human handoff for login, 2FA, CAPTCHA or SSO.
+- **ATS Research Hand-Off**: Before approval, report the original listing URL, complete-JD fit, exact blocker and contact/draft status without applying. After Ajay approves that exact role, the orchestrator may open the application flow and submit or queue it under `apply_portal`.
 
 ## 11. Role Hierarchy & Candidate Profile Optimization
 - **Role Priority Hierarchy**: **Data Engineer (DE) > Database Engineer (DBE) > Python Developer (PyE) > SDE Backend / Data Platform Engineer**. Search and evaluate general data engineering, database, and Python backend openings without requiring GIS/PostGIS terms; treat GIS/geospatial as secondary specialization evidence. Start with the general signatures in `ops-data/signatures.json`, then rotate through spatial/domain-specific searches.
@@ -194,11 +195,11 @@
   10. Report database errors explicitly rather than silently attempting alternative database files.
 
 ## 13. Unified 8-Topic Architecture & Operational Commands (Markdown-Governed Architecture)
-- **Pre-stage: Source-First Research (Section 22)**: an optional daily research-and-draft pass that runs before the topics. It finds fresh roles on employer ATS domains and produces a shortlist plus drafts. It never applies and never sends, so it does not alter the 8-topic structure below.
+- **Pre-stage: Source-First Research (Section 22)**: an optional research-and-draft pass that runs before the topics. It finds fresh roles on employer ATS domains and produces a shortlist plus drafts; it never applies on its own. An exact role may be handed to the application phase only after Ajay's explicit approval.
 - **Unified 8-Topic Operational Architecture**:
   Per candidate directive, all search, outreach, and application channels are consolidated into 8 dedicated operational topics:
   1. **Topic 1: Job Boards (Naukri + LinkedIn Easy Apply + Indeed)**: Active high-speed native job board applications (`apply_naukri`: 35/day, `apply_linkedin`: 25/day, `apply_indeed`: 15/day). Indeed is an active primary board. No other native job boards are active unless Ajay explicitly reactivates them. Direct employer ATS portals are handled separately under Topic 2 using the attached ATS playbook.
-  2. **Topic 2: ATS Source-First Research (Company Career Portals & LinkedIn External Job Links)**: Follow the attached playbook across Greenhouse, Lever, Ashby, Workday, Workable, SmartRecruiters, iCIMS, Jobvite, Recruitee and JazzHR. Produce up to 10 JD-verified shortlists and personalized drafts. Never apply or send.
+  2. **Topic 2: ATS Source-First Research (Company Career Portals & LinkedIn External Job Links)**: Follow the attached playbook across Greenhouse, Lever, Ashby, Workday, Workable, SmartRecruiters, iCIMS, Jobvite, Recruitee and JazzHR. Produce up to 10 JD-verified shortlists and personalized drafts. Never apply during research; exact approved roles may enter the ATS application phase.
   3. **Topic 3: Post-Based Job Mail**: Targeted email applications sent directly to recruiters/hiring teams from live hiring posts that request resumes via email (priority email track).
      - **Harvesting Protocol**: Execute resilient compound searches across LinkedIn content (`/search/results/content/`) using queries from `ops-data/signatures.json` (`post_signatures`), sorting by newest (`&sortBy="date_posted"`). Run the general Data Engineering/ETL post signature as a primary search; keep geospatial-specific signatures as an additional stream, not a prerequisite.
      - **Resilient Query Standard**: Never use brittle 3-word exact-phrase quotes like `"share your resume"` (which fail completely when recruiters write *"share their updated resumes"*, *"drop CV"*, or *"email resumes to"*). Instead, combine role and stack terms (`"Data Engineer" OR "Python"` + `"Geospatial" OR "PostGIS" OR "Airflow"`) with tokenized indicators (`"resume" OR "CV" OR "@" OR "hiring"`).
@@ -274,7 +275,7 @@
   - **Topics 1 & 2 (Calibrated Application Caps Retained)**:
     - `apply_naukri`: **35 per day** (`cap_apply_naukri = 35`).
     - `apply_linkedin`: **25 per day** (`cap_apply_linkedin = 25`).
-    - `apply_portal`: **0**; ATS applications are disabled. Topic 2 is research-only under the attached playbook.
+    - `apply_portal`: **40/day maximum**; ATS research is mandatory first, and application is permitted only for the exact role Ajay explicitly approves after the full JD is inspected.
     - `apply_indeed`: **15 per day** (`cap_apply_indeed = 15`).
     - Other native-board caps are **0** by candidate directive; only Naukri, LinkedIn and Indeed remain active.
     - Other native boards: **disabled by candidate directive**; their caps are set to 0 and their historical source rows are retained as deprecated.
@@ -522,7 +523,7 @@ The workspace runs as an orchestrator plus six specialists. The orchestrator is 
 | `profile-sync` | Section 23: companion-memory reconciliation, writes a proposal only |
 | `inbound` | Topic 6: LinkedIn chats, invitation notes, Outlook replies |
 | `job-boards` | Topic 1: Naukri, LinkedIn Easy Apply, Indeed |
-| `ats-portals` | Topic 2: ATS source-first research, contact grading and personalized drafts; never applies or sends |
+| `ats-portals` | Topic 2: ATS source-first research, contact grading and personalized drafts; applies only after exact-role authorization |
 | `connect` | Topic 5: connection requests |
 | `dispatch` | Topics 3 -> 4 -> 7, in that order |
 | `circle-back` | Topic 8: willing-referrer portal audits |
@@ -544,7 +545,7 @@ Each agent writes only its own slice of the database. Anything outside its scope
 | `profile-sync` | `ops-data/profile-pending.json` only; never `profile.json` |
 | `inbound` | `messages` (replies), `contacts.stage`, `actions` (`reply`) |
 | `job-boards` | `jobs`, `actions` (`apply_naukri`, `apply_linkedin`, `apply_indeed`) |
-| `ats-portals` | `jobs` (shortlisted only), `leads` (draft only), `companies`, `sources`, `source_evaluations`; never application actions |
+| `ats-portals` | Research: `jobs` (shortlisted only), `leads` (draft only), `companies`, `sources`, `source_evaluations`; authorized handoff: exact-role `apply_portal` actions only |
 | `connect` | `contacts`, `actions` (`connect`) |
 | `dispatch` | `leads`, `messages`, `contacts.stage`, `actions` (`email`, `message`) |
 | `circle-back` | `contacts.research_notes` only; proposes messages, never sends |
@@ -555,7 +556,7 @@ No agent may delete rows (H12), change `settings` caps (H19), or act outside its
 
 ## 22. Source-First Research & Draft Capability
 
-An additional pre-application stage, adapted from the AI job-search playbook. It finds fresh vacancies on employer-hosted ATS domains, grades a contact for each one, and produces a reviewed shortlist plus personalized drafts. It never applies and never sends.
+An additional research stage, adapted from the AI job-search playbook. It finds fresh vacancies on employer-hosted ATS domains, grades a contact for each one, and produces a reviewed shortlist plus personalized drafts. It never applies on its own; exact-role application requires Ajay's explicit approval after the complete JD is inspected.
 
 ### 22.1 Search at the source, not on aggregators
 

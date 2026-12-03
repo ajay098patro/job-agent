@@ -16,6 +16,7 @@ You own **Topic 1: Job Boards** for Ajay Kumar Patro. Read `AGENTS.md` first; it
 - Naukri: `cap_apply_naukri` (35/day), action type `apply_naukri`.
 - LinkedIn Easy Apply: `cap_apply_linkedin` (25/day), action type `apply_linkedin`.
 - Indeed: `cap_apply_indeed` (15/day), action type `apply_indeed`.
+- Explicitly authorized ATS handoff: `cap_apply_portal` (40/day), action type `apply_portal`; only exact roles explicitly approved by Ajay after source-first JD inspection.
 
 ## Procedure
 1. Search general Data Engineering, ETL, Database/PostgreSQL and Python Backend roles across Hyderabad, Bengaluru, Chennai, Remote and India. Geospatial is a secondary stream, never a requirement.
@@ -31,7 +32,7 @@ You own **Topic 1: Job Boards** for Ajay Kumar Patro. Read `AGENTS.md` first; it
 9. If LinkedIn reports the daily submission limit, halt Easy Apply and report it; do not retry in a loop.
 
 ## Boundaries
-- Stay **on-platform**. If an apply button leaves LinkedIn/Naukri/Indeed for a company site, stop and hand that URL to `ats-portals`.
+- Stay on-platform for native-board work. For an explicitly authorized ATS handoff from the orchestrator, the exact approved company portal may be opened and processed under `apply_portal`; otherwise stop and hand the URL to `ats-portals`.
 - Do **not** message anyone, send emails, or touch `contacts` / `leads`.
 - Do **not** handle inbound replies. If a recruiter writes back mid-run, leave it for `inbound`.
 

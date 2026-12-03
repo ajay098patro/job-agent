@@ -7,7 +7,7 @@ INSERT OR IGNORE INTO settings(key, value) VALUES
  ('fit_threshold','50'), ('apply_outside_india','0'), ('mail_account',''),
  ('cap_connect','200'), ('cap_message','50'), ('cap_reply','50'), ('cap_apply_naukri','35'),
   ('cap_apply_linkedin','25'), ('cap_apply_instahyre','0'),
- ('cap_apply_portal','0'), ('cap_apply_indeed','15'), ('cap_apply_iimjobs','0'),
+  ('cap_apply_portal','40'), ('cap_apply_indeed','15'), ('cap_apply_iimjobs','0'),
   ('cap_apply_hirist','0'), ('cap_apply_foundit','0'), ('cap_apply_shine','0'),
   ('cap_apply_wellfound','0'), ('cap_email','25'),
   ('linkedin_discovery_checkpoint_name','Pruthvi Sonawane'),

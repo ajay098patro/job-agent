@@ -13,7 +13,7 @@ The engine operates on a **Pure AI Agent Architecture** (Zero Hardcoded Scraping
 All operations are organized into 8 distinct operational topics:
 
 1. **Topic 1: Job Boards**: Native applications across high-speed platforms (Naukri: 35/day, LinkedIn Easy Apply: 25/day, Indeed: 15/day).
-2. **Topic 2: ATS Source-First Research**: Official ATS discovery, full-JD inspection, up to 10 shortlisted roles, contact grading and personalized drafts. Never applies or sends.
+2. **Topic 2: ATS Source-First Research**: Official ATS discovery, full-JD inspection, up to 10 shortlisted roles, contact grading and personalized drafts. It never applies during research; an exact role may proceed to ATS application only after Ajay explicitly approves it.
 3. **Topic 3: Post-Based Job Mail**: Relevant email applications from live hiring posts, subject to configured caps and approval rules.
 4. **Topic 4: HR Cold Mail**: Relevant cold emails to HR and Talent Acquisition leads via Outlook, subject to configured caps.
 5. **Topic 5: Connect People**: LinkedIn connection requests to eligible senior engineering decision-makers using the mandatory `titleFreeText` filter; configured daily caps are maximums.
@@ -34,7 +34,7 @@ The engine is triggered using 5 grouped conversational commands:
 | `run connet` (or `run connect`) | **Topic 5** | Eligible LinkedIn connection requests to senior engineering decision-makers with `titleFreeText` filter, within configured caps. |
 | `run dispath messages and email` | **Topic 3 -> Topic 4 -> Topic 7** | Post-based job emails, then HR cold emails, then introductions to newly connected members, within configured caps and approval rules. |
 | `circle back` | **Topic 8** | Willing referrers monitoring on company career pages; checks for fresh 0–6 yr openings without touching LinkedIn profiles. |
-| `run research` (or `run shortlist`) | **Section 22 pre-stage** | Source-first shortlist: fresh roles on employer ATS domains, graded contact per role, and personalized drafts. Never applies, never sends. |
+| `run research` (or `run shortlist`) | **Section 22 pre-stage** | Source-first shortlist: fresh roles on employer ATS domains, graded contact per role, and personalized drafts. No application occurs until Ajay approves an exact role. |
 | `sync profile` | **Section 23** | Fetches the ChatGPT memory summary, diffs it against `portfolio/profile.json`, and proposes changes plus questions. Never overwrites the profile. |
 | `complete all topic` (or `run all`) | **Topics 6 -> 1 -> 2 -> 5 -> 7 -> 3 -> 4** | Runs continuously toward 100% of each daily target and clears actionable inbound items. Topic 8 (Circle Back) is excluded and runs only with `circle back`. If a target is blocked or eligible work is exhausted before the target, continue other channels and report the run incomplete with actual/target counts. |
 | `status` | **Monitoring** | Reports daily action counts, circle back referrers, active queues, and system state. |
@@ -112,7 +112,7 @@ A new session starts as the **orchestrator** (`default_agent` in `opencode.json`
 | `orchestrator` | primary | Startup checks, dispatch order, verification, approvals, final report |
 | `inbound` | subagent | Topic 6 - LinkedIn chats, invitation notes, Outlook replies |
 | `job-boards` | subagent | Topic 1 - Naukri, LinkedIn Easy Apply, Indeed |
-| `ats-portals` | subagent | Topic 2 - ATS source-first research, contact grading and drafts; never applies or sends |
+| `ats-portals` | subagent | Topic 2 - ATS source-first research, contact grading and drafts; applies only when the orchestrator supplies Ajay's exact-role authorization |
 | `connect` | subagent | Topic 5 - connection requests to senior decision-makers |
 | `dispatch` | subagent | Topics 3 -> 4 -> 7 - post mail, HR cold mail, new-connection intros |
 | `circle-back` | subagent | Topic 8 - willing-referrer portal audits |
