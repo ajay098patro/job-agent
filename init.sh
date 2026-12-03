@@ -63,15 +63,15 @@ else
     WARNINGS=$((WARNINGS + 1))
 fi
 
-# 4. Check LaTeX (optional)
+# 4. Check LaTeX (optional; used for the master CV and reviewed ATS drafts)
 if command -v pdflatex >/dev/null 2>&1; then
     echo "[OK] pdflatex detected: $(pdflatex --version | head -n 1)"
 else
-    echo "[INFO] pdflatex not found (optional; needed only to recompile tailored CVs from master.tex)."
+    echo "[INFO] pdflatex not found (optional; needed to rebuild the master CV or reviewed ATS drafts)."
 fi
 
 # 5. Ensure runtime directories exist
-mkdir -p "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio/cv"
+mkdir -p "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio/cv" "$REPO_ROOT/portfolio/cv/pwc"
 
 # 6. Check / Initialize SQLite Database
 DB_PATH="$REPO_ROOT/ops-data/career.sqlite"
@@ -129,6 +129,17 @@ for d in "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio" "$REPO_ROOT/portfolio/cv";
 done
 echo "[OK] Layout verified: AGENTS.md + ops-data/ (state) + portfolio/ (profile & CV)"
 
+# 9b. Show the ATS authorization cap configured in the database
+if command -v sqlite3 >/dev/null 2>&1 && [ -f "$DB_PATH" ]; then
+    ATS_CAP="$(sqlite3 "$DB_PATH" "SELECT value FROM settings WHERE key='cap_apply_portal';" 2>/dev/null || true)"
+    if [ -n "$ATS_CAP" ]; then
+        echo "[OK] Authorized ATS application cap: ${ATS_CAP}/day (exact-role approval required)"
+    else
+        echo "[WARNING] ATS application cap is not configured in settings."
+        WARNINGS=$((WARNINGS + 1))
+    fi
+fi
+
 # 10. Verify the workspace config (agents live in .opencode/agents/, browse is configured globally)
 OPENCODE_CFG="$REPO_ROOT/opencode.json"
 if [ -f "$OPENCODE_CFG" ]; then
@@ -156,5 +167,6 @@ echo
 echo "Useful commands:"
 echo "  Database inspection:  sqlite3 \"ops-data/career.sqlite\" \".tables\""
 echo "  Run validation suite: npm run validate"
+echo "  Build master CV:      npm run cv:build"
 echo "  Operational rules:    AGENTS.md"
 echo
