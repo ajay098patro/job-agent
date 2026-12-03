@@ -55,11 +55,12 @@ resolve_repo_path() {
     esac
 }
 
-read -r -p "Profile JSON path [portfolio/profile.json]: " PROFILE_INPUT
-PROFILE_INPUT="${PROFILE_INPUT:-portfolio/profile.json}"
-PROFILE_PATH="$(resolve_repo_path "$PROFILE_INPUT")"
+read -r -p "Profile text/JSON source path [portfolio/profile.json]: " PROFILE_SOURCE_INPUT
+PROFILE_SOURCE_INPUT="${PROFILE_SOURCE_INPUT:-portfolio/profile.json}"
+PROFILE_SOURCE_PATH="$(resolve_repo_path "$PROFILE_SOURCE_INPUT")"
+PROFILE_PATH="$REPO_ROOT/portfolio/profile.json"
 
-read -r -p "Current CV path [portfolio/cv/Ajay_Patro_CV.pdf]: " CV_INPUT
+read -r -p "Current CV path (PDF/DOCX/TXT) [portfolio/cv/Ajay_Patro_CV.pdf]: " CV_INPUT
 CV_INPUT="${CV_INPUT:-portfolio/cv/Ajay_Patro_CV.pdf}"
 CV_PATH="$(resolve_repo_path "$CV_INPUT")"
 
@@ -81,12 +82,19 @@ else
     echo "[OK] SQLite database exists: ops-data/career.sqlite"
 fi
 
-# 8. Ensure the selected profile exists
+# 8. Ensure the active append-only profile exists
 if [ ! -f "$PROFILE_PATH" ]; then
     echo "[NOTICE] No candidate profile detected. Copying profile.template.json..."
     mkdir -p "$(dirname "$PROFILE_PATH")"
     cp "$REPO_ROOT/portfolio/profile.template.json" "$PROFILE_PATH"
     echo "[INFO] Created $PROFILE_INPUT. Please edit with candidate truth details."
+fi
+
+if [ -r "$PROFILE_SOURCE_PATH" ]; then
+    echo "[OK] Profile source readable: $PROFILE_SOURCE_INPUT"
+else
+    echo "[WARNING] Profile source not found or unreadable: $PROFILE_SOURCE_INPUT"
+    WARNINGS=$((WARNINGS + 1))
 fi
 
 # Display active candidate
@@ -99,21 +107,28 @@ echo "[OK] Active Candidate Profile: $ACTIVE_CANDIDATE"
 # 9. Verify selected CV exists
 if [ -f "$CV_PATH" ]; then
     echo "[OK] CV verified: $CV_INPUT"
-    if command -v pdftotext >/dev/null 2>&1 && pdftotext -f 1 -l 1 "$CV_PATH" - >/dev/null 2>&1; then
-        echo "[OK] CV readable for first-chat bootstrap"
-    else
-        echo "[WARNING] CV exists but could not be parsed with pdftotext."
-        WARNINGS=$((WARNINGS + 1))
-    fi
+    case "${CV_PATH##*.}" in
+        pdf|PDF)
+            if command -v pdftotext >/dev/null 2>&1 && pdftotext -f 1 -l 1 "$CV_PATH" - >/dev/null 2>&1; then
+                echo "[OK] CV readable for first-chat bootstrap"
+            else
+                echo "[WARNING] PDF exists but could not be parsed with pdftotext."
+                WARNINGS=$((WARNINGS + 1))
+            fi
+            ;;
+        *)
+            echo "[OK] CV file available for first-chat bootstrap"
+            ;;
+    esac
 else
     echo "[WARNING] CV not found at $CV_INPUT."
     WARNINGS=$((WARNINGS + 1))
 fi
 
 if command -v python3 >/dev/null 2>&1 && python3 -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$PROFILE_PATH" >/dev/null 2>&1; then
-    echo "[OK] Profile JSON parsed for first-chat bootstrap"
+    echo "[OK] Active profile JSON parsed for first-chat bootstrap"
 else
-    echo "[WARNING] Profile JSON could not be parsed."
+    echo "[WARNING] Active profile JSON could not be parsed."
     WARNINGS=$((WARNINGS + 1))
 fi
 
@@ -163,5 +178,5 @@ echo "  Database inspection:  sqlite3 \"ops-data/career.sqlite\" \".tables\""
 echo "  Run validation suite: npm run validate"
 echo "  Build master CV:      npm run cv:build"
 echo "  Operational rules:    AGENTS.md"
-echo "  First-chat bootstrap: read the selected profile JSON and CV before any operational topic"
+echo "  First-chat bootstrap: read the profile source and CV, then propose profile/CV improvements for approval"
 echo

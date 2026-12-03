@@ -337,6 +337,7 @@
   - Candidate approval is required only before sending a specific role suggestion in these two cases: the contact explicitly asks Ajay to find/share a role for referral, or the role is a newly found matching-role follow-up to an agreed Circle Back. Approve the exact role and draft, then dispatch directly without a second confirmation. Renew approval only if the role or message materially changes. This gate does not apply at any other time; asking permission to circle back, all other referral messages, inbound replies, and custom messages follow `approval_mode`.
 
 ## 14. Candidate Onboarding & Truth Profile Protocol
+- **First-chat bootstrap**: Run `npm run init` before the first operational topic. It asks for a profile text/JSON source path and a current CV path (PDF, DOCX or TXT). The orchestrator must read both sources, compare them with `portfolio/profile.json` and `portfolio/cv/master.tex`, then present a proposed profile diff and CV improvement plan for Ajay's approval. It must not silently create or overwrite the active profile or master CV.
 - **Configuration Schema & Templates**:
   - Pristine Schema Template: `portfolio/profile.template.json`.
   - Active Candidate Truth Profile: `portfolio/profile.json`.
@@ -487,6 +488,7 @@ This section is the single procedural reference. There is no separate skill file
 - **H32 Dispatch order.** For `run dispath messages and email`: Topic 3 post-based emails, then Topic 4 HR cold emails, then Topic 7 LinkedIn first messages. Verify every recipient/email route independently; never guess an address; skip and report when unverifiable.
 - **H33 Agreed referrer gate.** Once a contact reaches `stage = 'agreed_to_refer'`, the approval gate becomes permanent: **every** outbound message to that contact, of any kind, requires Ajay's explicit approval before it is sent. This includes replies, acknowledgements, follow-ups and role suggestions, and it overrides `approval_mode = none`. Present the exact draft plus the thread context, send only the approved text, and renew approval if the wording materially changes. Agreed referrers are long-term network; never message them just to keep the thread warm.
 - **H34 Profile append-only evidence.** `portfolio/profile.json` is the append-only lifetime evidence store. Agents must never delete, overwrite, normalize away, or silently replace existing profile facts, titles, projects, skills, or historical evidence. New user-confirmed evidence may only be added in a dated append-only section; conflicting claims must be preserved and flagged for verification. Curated CVs may omit evidence for relevance or space, but omission is not deletion. Automated profile sync writes proposals to `ops-data/profile-pending.json` and never edits `profile.json` without explicit user approval.
+- **H35 First-chat source reconciliation.** The profile text/JSON source and CV PDF selected during `npm run init` are evidence inputs, not automatic replacement files. The first-chat orchestrator must read them, identify additions/conflicts/gaps, ask Ajay what to improve, and write only an approval proposal. Profile updates remain append-only; CV updates require explicit approval and must preserve the master-CV standard.
 
 ### Normalisation (before every insert or lookup)
 - `company_key`: lowercase, strip punctuation and the words pvt, private, ltd, limited, inc, llc, corp, technologies, solutions, india.
@@ -649,7 +651,7 @@ The daily research-and-draft pass may run unattended. It produces a shortlist, c
 
 ---
 
-## 23. Candidate Profile Sync from Companion Memory
+## 23. Candidate Profile Sync from Companion Memory and First-Chat Sources
 
 The ChatGPT companion thread carries a running memory summary of the candidate: employer history, education, toolkit, projects, preferences and constraints. That summary drifts ahead of `portfolio/profile.json`, so it is fetched periodically and reconciled.
 
@@ -661,7 +663,8 @@ The ChatGPT companion thread carries a running memory summary of the candidate: 
 ### 23.2 Where it reads from
 1. The saved companion thread (`settings.chatgpt_companion_url`, mirrored in `ops-data/companion-chat.md`).
 2. The memory summary itself: ChatGPT Settings > Personalization > Memory summary.
-3. Any explicit correction the candidate has given in the current session, which outranks both.
+3. The profile text/JSON source and CV PDF selected by `npm run init`.
+4. Any explicit correction the candidate has given in the current session, which outranks all other sources.
 
 ### 23.3 How memory is treated
 Memory is an **AI-generated summary, not a source of truth**. Every line is a claim to be checked, never a fact to be copied.

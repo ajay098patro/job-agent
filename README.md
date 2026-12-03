@@ -51,10 +51,11 @@ npm run init
 ```
 *(or run `./init.sh` directly)*
 
-Run this at the start of the first OpenCode chat. It asks for the profile and
-CV paths, parses the profile JSON, verifies the CV is readable, and confirms
-the assets before any operational topic starts. It does not rewrite either
-file.
+Run this at the start of the first OpenCode chat. It asks for a profile
+text/JSON source path and any current CV path (PDF, DOCX or TXT), verifies both, and then the
+first-chat orchestrator compares them with the active profile and master CV.
+It proposes improvements and asks for approval; it does not rewrite either
+file automatically.
 
 Validates Node.js v22+, `sqlite3` CLI, Brave Browser, ensures directory structures exist, bootstraps `ops-data/career.sqlite` from `ops-data/schema.sql`, verifies candidate profile and CV, and creates the workspace `opencode.json` MCP config when it is missing.
 
