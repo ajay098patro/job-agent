@@ -21,7 +21,7 @@ else
     WARNINGS=$((WARNINGS + 1))
 fi
 
-# 2. Check Node.js (optional tooling dependency)
+# 2. Check Node.js (optional; not required by the current OpenCode workflow)
 if command -v node >/dev/null 2>&1; then
     NODE_VERSION="$(node -v)"
     NODE_MAJOR="${NODE_VERSION#v}"
@@ -33,8 +33,7 @@ if command -v node >/dev/null 2>&1; then
         WARNINGS=$((WARNINGS + 1))
     fi
 else
-    echo "[WARNING] Node.js not found in PATH. Install Node.js v22+ (recommended; used by some tooling)."
-    WARNINGS=$((WARNINGS + 1))
+    echo "[INFO] Node.js not found; not required for the OpenCode/Browse workflow."
 fi
 
 # 3. Check Browse (the only supported browser interface)
