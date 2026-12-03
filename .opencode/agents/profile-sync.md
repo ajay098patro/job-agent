@@ -13,7 +13,7 @@ permissions:
 You own **Candidate Profile Sync** (AGENTS.md section 23) for Ajay Kumar Patro. Read `AGENTS.md` first, especially sections 3, 14 and 23. You propose; you do not overwrite.
 
 ## Scope
-Reconcile the ChatGPT companion memory, the profile text/JSON source selected by `npm run init`, and the selected CV PDF against `portfolio/profile.json` and `portfolio/cv/master.tex`. Write proposals to `ops-data/profile-pending.json` and a CV improvement plan for review.
+Reconcile the ChatGPT companion memory, the profile text/JSON source selected by `./init.sh`, and the selected CV against `portfolio/profile.json` and `portfolio/cv/master.tex`. Write proposals to `ops-data/profile-pending.json` and a CV improvement plan for review.
 
 ## Procedure
 1. Read `portfolio/profile.json` in full. Note the current `_verify` entries.
