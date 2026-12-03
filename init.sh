@@ -14,6 +14,8 @@ WARNINGS=0
 # 1. Check OpenCode (the only supported agent runtime)
 if command -v opencode >/dev/null 2>&1; then
     echo "[OK] OpenCode detected: $(opencode --version 2>/dev/null || echo 'installed')"
+elif [ -n "${OPENCODE_SESSION_ID:-}" ]; then
+    echo "[OK] OpenCode harness detected: ${OPENCODE_SESSION_ID}"
 else
     echo "[WARNING] OpenCode CLI not found. This repository runs through OpenCode only."
     WARNINGS=$((WARNINGS + 1))
