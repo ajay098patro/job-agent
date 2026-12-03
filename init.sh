@@ -11,7 +11,15 @@ echo
 
 WARNINGS=0
 
-# 1. Check Node.js & npx
+# 1. Check OpenCode (the only supported agent runtime)
+if command -v opencode >/dev/null 2>&1; then
+    echo "[OK] OpenCode detected: $(opencode --version 2>/dev/null || echo 'installed')"
+else
+    echo "[WARNING] OpenCode CLI not found. This repository runs through OpenCode only."
+    WARNINGS=$((WARNINGS + 1))
+fi
+
+# 2. Check Node.js (optional tooling dependency)
 if command -v node >/dev/null 2>&1; then
     NODE_VERSION="$(node -v)"
     NODE_MAJOR="${NODE_VERSION#v}"
@@ -27,7 +35,7 @@ else
     WARNINGS=$((WARNINGS + 1))
 fi
 
-# 2b. Check browse (the browser interface every agent uses)
+# 3. Check Browse (the only supported browser interface)
 if command -v browse >/dev/null 2>&1; then
     echo "[OK] browse detected: $(browse --version 2>/dev/null || echo 'installed')"
 else
@@ -35,7 +43,7 @@ else
     WARNINGS=$((WARNINGS + 1))
 fi
 
-# 2. Check SQLite CLI
+# 4. Check SQLite CLI
 if command -v sqlite3 >/dev/null 2>&1; then
     echo "[OK] sqlite3 CLI detected: $(sqlite3 --version)"
 else
@@ -43,7 +51,7 @@ else
     WARNINGS=$((WARNINGS + 1))
 fi
 
-# 3. Check Brave Browser
+# 5. Check Brave Browser
 BRAVE_BIN=""
 for candidate in brave-browser brave-browser-stable brave /usr/bin/brave-browser; do
     if command -v "$candidate" >/dev/null 2>&1; then
@@ -63,17 +71,17 @@ else
     WARNINGS=$((WARNINGS + 1))
 fi
 
-# 4. Check LaTeX (optional; used for the master CV and reviewed ATS drafts)
+# 6. Check LaTeX (optional; used for the master CV and reviewed ATS drafts)
 if command -v pdflatex >/dev/null 2>&1; then
     echo "[OK] pdflatex detected: $(pdflatex --version | head -n 1)"
 else
     echo "[INFO] pdflatex not found (optional; needed to rebuild the master CV or reviewed ATS drafts)."
 fi
 
-# 5. Ensure runtime directories exist
+# 7. Ensure runtime directories exist
 mkdir -p "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio/cv" "$REPO_ROOT/portfolio/cv/pwc"
 
-# 6. Check / Initialize SQLite Database
+# 8. Check / Initialize SQLite Database
 DB_PATH="$REPO_ROOT/ops-data/career.sqlite"
 SCHEMA_PATH="$REPO_ROOT/ops-data/schema.sql"
 if [ ! -f "$DB_PATH" ]; then
@@ -93,7 +101,7 @@ else
     echo "[OK] SQLite database exists: ops-data/career.sqlite"
 fi
 
-# 7. Ensure profile.json exists
+# 9. Ensure profile.json exists
 PROFILE_PATH="$REPO_ROOT/portfolio/profile.json"
 if [ ! -f "$PROFILE_PATH" ]; then
     echo "[NOTICE] No candidate profile detected. Copying profile.template.json..."
@@ -113,7 +121,7 @@ elif command -v node >/dev/null 2>&1; then
 fi
 echo "[OK] Active Candidate Profile: $ACTIVE_CANDIDATE"
 
-# 8. Verify Master CV exists
+# 10. Verify Master CV exists
 if [ -n "$CV_PATH" ] && [ -f "$REPO_ROOT/$CV_PATH" ]; then
     echo "[OK] Master CV verified: $CV_PATH"
 elif [ -f "$REPO_ROOT/portfolio/cv/Ajay_Patro_CV.pdf" ]; then
@@ -123,13 +131,13 @@ else
     WARNINGS=$((WARNINGS + 1))
 fi
 
-# 9. Verify single-source layout (AGENTS.md policy, ops-data state, portfolio assets)
+# 11. Verify single-source layout (AGENTS.md policy, ops-data state, portfolio assets)
 for d in "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio" "$REPO_ROOT/portfolio/cv"; do
     [ -d "$d" ] || { echo "[WARNING] Missing directory: $d"; WARNINGS=$((WARNINGS + 1)); }
 done
 echo "[OK] Layout verified: AGENTS.md + ops-data/ (state) + portfolio/ (profile & CV)"
 
-# 9b. Show the ATS authorization cap configured in the database
+# 11b. Show the ATS authorization cap configured in the database
 if command -v sqlite3 >/dev/null 2>&1 && [ -f "$DB_PATH" ]; then
     ATS_CAP="$(sqlite3 "$DB_PATH" "SELECT value FROM settings WHERE key='cap_apply_portal';" 2>/dev/null || true)"
     if [ -n "$ATS_CAP" ]; then
@@ -140,7 +148,7 @@ if command -v sqlite3 >/dev/null 2>&1 && [ -f "$DB_PATH" ]; then
     fi
 fi
 
-# 10. Verify the workspace config (agents live in .opencode/agents/, browse is configured globally)
+# 12. Verify the workspace config (agents live in .opencode/agents/, Browse is the browser extension)
 OPENCODE_CFG="$REPO_ROOT/opencode.json"
 if [ -f "$OPENCODE_CFG" ]; then
     echo "[OK] Workspace config present: opencode.json (default_agent = orchestrator)"
