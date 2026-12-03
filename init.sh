@@ -175,8 +175,8 @@ echo "==================================================="
 echo
 echo "Useful commands:"
 echo "  Database inspection:  sqlite3 \"ops-data/career.sqlite\" \".tables\""
-echo "  Run validation suite: npm run validate"
-echo "  Build master CV:      npm run cv:build"
+echo "  Run validation suite: bash ./ops-data/test_validation.sh"
+echo "  Build master CV:      python3 portfolio/cv/build_cv.py"
 echo "  Operational rules:    AGENTS.md"
 echo "  First-chat bootstrap: read the profile source and CV, then propose profile/CV improvements for approval"
 echo

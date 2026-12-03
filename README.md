@@ -41,39 +41,38 @@ The engine is triggered using 5 grouped conversational commands:
 
 ---
 
-## Quick Start (3 Standard Commands)
+## Quick Start
 
-All routine tasks are unified into 3 simple npm scripts:
+Clone the repository, open the folder in OpenCode, and run one command:
 
 ### 1. Initialize the Environment
 ```bash
-npm run init
+./init.sh
 ```
-*(or run `./init.sh` directly)*
-
 Run this at the start of the first OpenCode chat. It asks for a profile
 text/JSON source path and any current CV path (PDF, DOCX or TXT), verifies both, and then the
 first-chat orchestrator compares them with the active profile and master CV.
 It proposes improvements and asks for approval; it does not rewrite either
 file automatically.
 
-Validates Node.js v22+, `sqlite3` CLI, Brave Browser, ensures directory structures exist, bootstraps `ops-data/career.sqlite` from `ops-data/schema.sql`, verifies candidate profile and CV, and creates the workspace `opencode.json` MCP config when it is missing.
+Checks the OpenCode/Browse runtime, SQLite, LaTeX, directory structure,
+`ops-data/career.sqlite`, the supplied profile source, the supplied CV, and
+the workspace agent configuration.
 
 ### Browser automation (single MCP config)
 
 Browser work runs through **browse**, which drives your real Brave browser over its extension. Logins, extensions and tabs are already present, so no separate automation profile is needed. Browse is configured globally in `~/.config/opencode/opencode.json`; the workspace `opencode.json` only sets `default_agent`. Reads are deliberately narrow (`compact`, `find`, `maxItems`, `delta`, `eval`) because a full page snapshot is the largest token cost in a run.
 
-### 2. Build the Master CV
+### Optional: Build the Master CV
 ```bash
-npm run cv:build
+python3 portfolio/cv/build_cv.py
 ```
 Compiles the master resume from `portfolio/cv/master.tex` into `portfolio/cv/Ajay_Patro_CV.pdf`. The master PDF is the default for applications and outreach. A reviewed role-specific ATS draft may be used only after Ajay approves the exact role and exact draft path.
 
-### 3. Run Validation Suite
+### Optional: Run Validation Suite
 ```bash
-npm run validate
+bash ./ops-data/test_validation.sh
 ```
-*(or run `bash ./ops-data/test_validation.sh` directly)*
 
 Runs the validation suite against a temporary copy of the career database (or a temporary schema-initialized database if the production database is absent). Checks SQLite availability, database integrity triggers, deduplication, source scoring, granular application state, and execution locking without writing test records to the production database.
 
