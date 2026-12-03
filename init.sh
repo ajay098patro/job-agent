@@ -47,7 +47,23 @@ fi
 # 5. Ensure runtime directories exist
 mkdir -p "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio/cv" "$REPO_ROOT/portfolio/cv/pwc"
 
-# 6. Check / Initialize SQLite Database
+# 6. Ask for candidate asset locations (paths only; Enter keeps the defaults)
+resolve_repo_path() {
+    case "$1" in
+        /*) printf '%s' "$1" ;;
+        *) printf '%s/%s' "$REPO_ROOT" "$1" ;;
+    esac
+}
+
+read -r -p "Profile JSON path [portfolio/profile.json]: " PROFILE_INPUT
+PROFILE_INPUT="${PROFILE_INPUT:-portfolio/profile.json}"
+PROFILE_PATH="$(resolve_repo_path "$PROFILE_INPUT")"
+
+read -r -p "Current CV path [portfolio/cv/Ajay_Patro_CV.pdf]: " CV_INPUT
+CV_INPUT="${CV_INPUT:-portfolio/cv/Ajay_Patro_CV.pdf}"
+CV_PATH="$(resolve_repo_path "$CV_INPUT")"
+
+# 7. Check / Initialize SQLite Database
 DB_PATH="$REPO_ROOT/ops-data/career.sqlite"
 SCHEMA_PATH="$REPO_ROOT/ops-data/schema.sql"
 if [ ! -f "$DB_PATH" ]; then
@@ -65,40 +81,36 @@ else
     echo "[OK] SQLite database exists: ops-data/career.sqlite"
 fi
 
-# 7. Ensure profile.json exists
-PROFILE_PATH="$REPO_ROOT/portfolio/profile.json"
+# 8. Ensure the selected profile exists
 if [ ! -f "$PROFILE_PATH" ]; then
     echo "[NOTICE] No candidate profile detected. Copying profile.template.json..."
+    mkdir -p "$(dirname "$PROFILE_PATH")"
     cp "$REPO_ROOT/portfolio/profile.template.json" "$PROFILE_PATH"
-    echo "[INFO] Created portfolio/profile.json. Please edit with candidate truth details."
+    echo "[INFO] Created $PROFILE_INPUT. Please edit with candidate truth details."
 fi
 
 # Display active candidate
 ACTIVE_CANDIDATE="Unknown"
-CV_PATH=""
 if command -v python3 >/dev/null 2>&1; then
     ACTIVE_CANDIDATE="$(python3 -c "import json,sys; p=json.load(open(sys.argv[1], encoding='utf-8')); print(f\"{p.get('identity',{}).get('full_name','Unknown')} ({p.get('identity',{}).get('email','')})\")" "$PROFILE_PATH" 2>/dev/null || echo 'Unknown')"
-    CV_PATH="$(python3 -c "import json,sys; p=json.load(open(sys.argv[1], encoding='utf-8')); print(p.get('cv',{}).get('existing_pdf',''))" "$PROFILE_PATH" 2>/dev/null || echo '')"
 fi
 echo "[OK] Active Candidate Profile: $ACTIVE_CANDIDATE"
 
-# 8. Verify Master CV exists
-if [ -n "$CV_PATH" ] && [ -f "$REPO_ROOT/$CV_PATH" ]; then
-    echo "[OK] Master CV verified: $CV_PATH"
-elif [ -f "$REPO_ROOT/portfolio/cv/Ajay_Patro_CV.pdf" ]; then
-    echo "[OK] Master CV verified: portfolio/cv/Ajay_Patro_CV.pdf"
+# 9. Verify selected CV exists
+if [ -f "$CV_PATH" ]; then
+    echo "[OK] CV verified: $CV_INPUT"
 else
-    echo "[WARNING] Master CV not found at portfolio/cv/Ajay_Patro_CV.pdf."
+    echo "[WARNING] CV not found at $CV_INPUT."
     WARNINGS=$((WARNINGS + 1))
 fi
 
-# 9. Verify single-source layout (AGENTS.md policy, ops-data state, portfolio assets)
+# 10. Verify single-source layout (AGENTS.md policy, ops-data state, portfolio assets)
 for d in "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio" "$REPO_ROOT/portfolio/cv"; do
     [ -d "$d" ] || { echo "[WARNING] Missing directory: $d"; WARNINGS=$((WARNINGS + 1)); }
 done
 echo "[OK] Layout verified: AGENTS.md + ops-data/ (state) + portfolio/ (profile & CV)"
 
-# 9b. Show the ATS authorization cap configured in the database
+# 10b. Show the ATS authorization cap configured in the database
 if command -v sqlite3 >/dev/null 2>&1 && [ -f "$DB_PATH" ]; then
     ATS_CAP="$(sqlite3 "$DB_PATH" "SELECT value FROM settings WHERE key='cap_apply_portal';" 2>/dev/null || true)"
     if [ -n "$ATS_CAP" ]; then
@@ -109,7 +121,7 @@ if command -v sqlite3 >/dev/null 2>&1 && [ -f "$DB_PATH" ]; then
     fi
 fi
 
-# 10. Verify the workspace config (agents live in .opencode/agents/, Browse is the browser extension)
+# 11. Verify the workspace config (agents live in .opencode/agents/, Browse is the browser extension)
 OPENCODE_CFG="$REPO_ROOT/opencode.json"
 if [ -f "$OPENCODE_CFG" ]; then
     echo "[OK] Workspace config present: opencode.json (default_agent = orchestrator)"
