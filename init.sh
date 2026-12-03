@@ -99,8 +99,21 @@ echo "[OK] Active Candidate Profile: $ACTIVE_CANDIDATE"
 # 9. Verify selected CV exists
 if [ -f "$CV_PATH" ]; then
     echo "[OK] CV verified: $CV_INPUT"
+    if command -v pdftotext >/dev/null 2>&1 && pdftotext -f 1 -l 1 "$CV_PATH" - >/dev/null 2>&1; then
+        echo "[OK] CV readable for first-chat bootstrap"
+    else
+        echo "[WARNING] CV exists but could not be parsed with pdftotext."
+        WARNINGS=$((WARNINGS + 1))
+    fi
 else
     echo "[WARNING] CV not found at $CV_INPUT."
+    WARNINGS=$((WARNINGS + 1))
+fi
+
+if command -v python3 >/dev/null 2>&1 && python3 -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$PROFILE_PATH" >/dev/null 2>&1; then
+    echo "[OK] Profile JSON parsed for first-chat bootstrap"
+else
+    echo "[WARNING] Profile JSON could not be parsed."
     WARNINGS=$((WARNINGS + 1))
 fi
 
@@ -150,4 +163,5 @@ echo "  Database inspection:  sqlite3 \"ops-data/career.sqlite\" \".tables\""
 echo "  Run validation suite: npm run validate"
 echo "  Build master CV:      npm run cv:build"
 echo "  Operational rules:    AGENTS.md"
+echo "  First-chat bootstrap: read the selected profile JSON and CV before any operational topic"
 echo
