@@ -61,7 +61,7 @@ Browser work runs through **browse**, which drives your real Brave browser over 
 ```bash
 npm run cv:build
 ```
-Compiles the master resume from `portfolio/cv/master.tex` into `portfolio/cv/Ajay_Patro_CV.pdf`. That master PDF is the only CV used for applications and outreach; role-specific variants are not generated.
+Compiles the master resume from `portfolio/cv/master.tex` into `portfolio/cv/Ajay_Patro_CV.pdf`. The master PDF is the default for applications and outreach. A reviewed role-specific ATS draft may be used only after Ajay approves the exact role and exact draft path.
 
 ### 3. Run Validation Suite
 ```bash
@@ -158,7 +158,7 @@ Run it with `run research`, or schedule it daily. It writes `jobs` (shortlisted)
 - **Authorized Experience Bracket**: 0–6 Years (rejects only strictly > 6 years).
 - **Current CTC / Expected CTC**: ₹3.6 LPA / ₹10–13 LPA.
 - **Notice Period**: 30 Days.
-- **CV Standard**: Use only the master `Ajay_Patro_CV.pdf` for applications and outreach; do not attach generated role-specific variants.
+- **CV Standard**: Use the master `Ajay_Patro_CV.pdf` by default. A role-specific ATS draft requires explicit approval of both the exact role and exact reviewed draft path.
 - **Zero-Emoji Professional Standard**: Strict prohibition of emojis across all outreach messages, connection notes, emails, and database records.
 - **Direct Message Dispatch Mode (`approval_mode = 'none'`)**: Outbound messages may generally be sent directly. Candidate approval is required only before sending an agent-selected role suggestion in exactly two situations: a contact explicitly asks Ajay to find/share a role for referral, or the role is a newly found matching-role follow-up to an agreed Circle Back.
 - **Narrow Referral Safeguard**: Inspect the full JD and show Ajay the exact opening, fit assessment, and proposed message before sending that role suggestion. After approval, send that exact draft directly without another confirmation. The approval gate applies only to that role suggestion; asking permission to circle back and all other messages follow `approval_mode`.

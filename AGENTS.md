@@ -33,7 +33,7 @@
     2. The contact has agreed to Circle Back, and Ajay is being sent a newly found matching role as that circle-back follow-up.
   - For either situation, inspect the complete JD, then show Ajay the exact title, company, location, requisition ID, direct URL, experience requirement, concise match assessment, and proposed message. Send only the exact role and draft Ajay approves. Approval permits direct dispatch without asking again; if the role or message materially changes, request approval again.
   - This is approval for the specific role suggestion only. Asking permission to circle back, any other referral conversation, routine outreach, inbound replies, and responding about a specific role already supplied by the contact do not require this safeguard and follow `approval_mode`. After any approved or directly permitted send, record delivery and update contact stage only after verification.
-- **CV Attachment Standard**: Use only `portfolio/cv/Ajay_Patro_CV.pdf` for applications and outreach. Do not select or attach generated role-specific CV variants.
+- **CV Attachment Standard**: Native-board applications and general outreach use only `portfolio/cv/Ajay_Patro_CV.pdf`. For an ATS role, a role-specific CV may be used only when Ajay explicitly approves the exact role and the exact reviewed draft path; otherwise use the master CV. Never upload an unreviewed or unrelated variant.
 - **Clean Overlays**: Always clear overlays or popups before attempting clicks.
 - **Form Filling Boundaries**: Form filling must use standard inputs and keys; direct DOM mutation without triggering events is prohibited.
 
@@ -108,7 +108,7 @@
 - **LinkedIn Dual-Route Evaluation (Easy Apply + External Job Links)**:
   - Process LinkedIn Easy Apply openings under Topic 1.
   - Treat external ATS links as research-first under the attached playbook: inspect the original listing, read the complete JD, deduplicate, shortlist and draft. Do not apply during research.
-  - After Ajay explicitly approves the exact researched role (title, company, location/requisition and URL), the orchestrator may hand it to the ATS application phase. That phase reserves `apply_portal`, uses only the master CV, prefills truthfully, and verifies submission evidence.
+  - After Ajay explicitly approves the exact researched role (title, company, location/requisition and URL), the orchestrator may hand it to the ATS application phase. That phase reserves `apply_portal`, uses the master CV or the exact reviewed role-specific CV path Ajay approved, prefills truthfully, and verifies submission evidence.
 - **LinkedIn Limit Detection & Immediate Failover**: When LinkedIn displays *"We limit daily submissions to maintain quality and prevent bots"*, or when Easy Apply modals fail to open due to account caps, halt LinkedIn Easy Apply for the day and continue Naukri/Indeed applications. An ATS role still requires exact-role approval before application.
 - **Execution Order**:
   1. **Naukri First**: Process matching applications on Naukri.com across Data Engineering, Database Engineering, Python Backend, and PostGIS openings.
@@ -162,7 +162,7 @@
 ## 10. Queued Job Opening & Prefill Protocol
 - **Mandatory Prefill for Queued Jobs**: Every active-board or explicitly authorized ATS job placed into the manual application queue (`status = 'needs_input'` or `granular_status = 'awaiting_user_info' / 'awaiting_authorization'`) MUST be actively opened, inspected, and 100% prefilled by the agent before handing off. Unapproved ATS research never creates an application queue item.
 - **Dedicated Tab per Queued Role**: For jobs in the manual application queue (`granular_status = 'awaiting_user_info'`), open a dedicated browser tab (`await context.newPage()`) for each actionable job application URL.
-- **Maximum Autonomous Prefill**: For native-board applications and explicitly authorized ATS applications, fill candidate data truthfully and attach only the master `Ajay_Patro_CV.pdf`. Never type passwords or OTPs; use human handoff for login, 2FA, CAPTCHA or SSO.
+- **Maximum Autonomous Prefill**: For native-board applications, attach only the master `Ajay_Patro_CV.pdf`. For explicitly authorized ATS applications, attach only the master CV or the exact reviewed role-specific CV path Ajay approved for that role. Never type passwords or OTPs; use human handoff for login, 2FA, CAPTCHA or SSO.
 - **ATS Research Hand-Off**: Before approval, report the original listing URL, complete-JD fit, exact blocker and contact/draft status without applying. After Ajay approves that exact role, the orchestrator may open the application flow and submit or queue it under `apply_portal`.
 
 ## 11. Role Hierarchy & Candidate Profile Optimization
@@ -466,7 +466,7 @@ This section is the single procedural reference. There is no separate skill file
 - **H11 Allowed sites.** Only domains in `profile.json` `allowed_domains` plus careers URLs in `companies` and verified `sources`.
 - **H12 No deleting rows.** Never delete database rows; change status instead.
 - **H13 Checkpoint reporting.** Process eligible applications in continuous macro-batches with a progress update every 10 applications. For `run all`, daily targets are completion goals bounded by configured caps. Continue other channels if one is blocked; never send mismatched applications to fill targets.
-- **H14 Master CV only.** Upload only `portfolio/cv/Ajay_Patro_CV.pdf`. Never upload a generated variant or any other file.
+- **H14 CV selection gate.** Native-board applications and outreach upload only `portfolio/cv/Ajay_Patro_CV.pdf`. An ATS application may upload a role-specific CV only after Ajay explicitly approves the exact role and exact reviewed CV path; the orchestrator must record that path before upload. Never upload an unreviewed variant or any other file.
 - **H15 Own tabs only.** Never navigate, reuse or close a tab you did not open.
 - **H16 No unsafe execution.** Use `eval` only to read a value, never to click, submit or change state. Use the dedicated browse tools (`click`, `fill`, `type`, `press`, `select`) for interaction.
 - **H17 No browser navigation scripts.** All browser interaction uses browse tools only. Native shell tools (`sqlite3`, `pdflatex`, JSON parsing) are permitted for local work.

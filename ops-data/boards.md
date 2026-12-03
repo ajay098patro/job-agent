@@ -62,7 +62,7 @@ Instahyre, Google Jobs, Cutshort, Wellfound, Hirist and GetMeReferred are not pa
 ## 4. File Upload Protocol
 1. Locate the file input or trigger button via `snapshot` with `find`/`within` (never a full unfiltered snapshot).
 2. Click trigger via `click`.
-3. Dispatch `upload` with the absolute path to the master `portfolio/cv/Ajay_Patro_CV.pdf` in the active workspace. Do not use generated role-specific variants.
+3. Dispatch `upload` with the absolute path to the master `portfolio/cv/Ajay_Patro_CV.pdf` by default. For an explicitly approved ATS role, use only the exact reviewed role-specific path recorded by the orchestrator.
 4. Immediately re-check with `snapshot` with `delta: true` (or `eval` of the file name) to confirm the attachment landed and no validation error appeared.
 
 ---

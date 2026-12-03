@@ -14,7 +14,7 @@ You own **Topic 2: ATS Source-First Research** for Ajay Kumar Patro. Read `AGENT
 
 ## Hard boundary
 - During research, never click Apply or Submit, reserve `apply_portal`, upload the CV, or create an application queue item.
-- After exact-role authorization from the orchestrator, the application phase may reserve `apply_portal`, open Apply, upload only `portfolio/cv/Ajay_Patro_CV.pdf`, prefill truthful data, and submit or queue the role.
+- After exact-role authorization from the orchestrator, the application phase may reserve `apply_portal`, open Apply, upload the master CV or the exact reviewed role-specific CV path explicitly approved by Ajay for that role, prefill truthful data, and submit or queue the role. Never choose a different variant.
 - Never type passwords or OTPs. Use human handoff for login, 2FA, CAPTCHA or SSO.
 - Never send email, LinkedIn messages or connection requests.
 - Never apply to a role different from the exact authorized role.
