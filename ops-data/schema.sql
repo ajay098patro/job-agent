@@ -282,7 +282,6 @@ CREATE TRIGGER IF NOT EXISTS trg_nodelete_leads BEFORE DELETE ON leads BEGIN SEL
 -- Seeds: answer slots. Values stay NULL until `init` fills them from the candidate profile,
 -- then the row is locked so a later run cannot silently change a confirmed answer.
 INSERT OR IGNORE INTO answers(question_key, patterns, field_type, value, scope, locked, source, notes, answered_at) VALUES
- ('current ctc','["current ctc","present ctc","current salary","existing ctc","current compensation"]','number',NULL,'always',0,'profile','Lakhs per annum. Set during init from work_facts.current_ctc_lpa. Convert if the field asks for rupees or monthly.',NULL),
  ('expected ctc','["expected ctc","desired salary","expected salary","salary expectation"]','number',NULL,'always',0,'profile','Lakhs per annum. Set during init from work_facts.expected_ctc_lpa. Convert units as the field needs.',NULL),
  ('notice period','["notice period","how soon can you join","joining time"]','text',NULL,'always',0,'profile','Set during init from work_facts.notice_period_days, as "<n> days".',NULL),
  ('total experience','["total experience","years of experience","overall experience"]','number',NULL,'always',0,'profile','Years. Set during init from work_facts.total_experience_years.',NULL);

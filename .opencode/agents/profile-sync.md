@@ -25,7 +25,7 @@ Reconcile the ChatGPT companion memory, the profile text/JSON source supplied du
 7. Build the proposal:
    - `changes`: additive or wording updates that are safe to apply, each with a one-line reason.
    - `questions`: conflicts, where you record both the profile version and the memory version.
-   - `unchanged_sensitive`: always include experience years, current CTC, expected CTC, notice period and identity fields.
+   - `unchanged_sensitive`: always include experience years, expected CTC, notice period and identity fields.
 8. Write `ops-data/profile-pending.json` and a review-only CV improvement plan. Do not touch `portfolio/profile.json` or `portfolio/cv/master.tex`.
 9. Close your tabs.
 

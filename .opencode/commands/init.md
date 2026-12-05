@@ -53,10 +53,12 @@ Ask each batch as a numbered list, then stop and wait.
 2. Current employer
 3. Total years of professional experience
 4. Notice period, in days
-5. Current CTC (annual, in LPA)
-6. Expected CTC range: minimum and target
-7. Willing to relocate? If yes, which cities or regions?
-8. Work authorization: which countries can you work in without sponsorship?
+5. Expected CTC range: minimum and target
+6. Willing to relocate? If yes, which cities or regions?
+7. Work authorization: which countries can you work in without sponsorship?
+
+Do not ask for current salary or current CTC. It is never stored and never
+disclosed. Only the expected range goes in the profile.
 
 **Batch C — Targets**
 1. Target role families, in priority order (for example Data Engineer,
@@ -135,8 +137,6 @@ Keep `ops-data/career.sqlite` consistent with the profile so screening forms are
 answered the same way everywhere. Use `sqlite3` and run, with the real values:
 
 ```sql
-UPDATE answers SET value='<current_ctc_lpa>', answered_at=strftime('%Y-%m-%dT%H:%M:%SZ','now'), locked=1
-  WHERE question_key='current ctc' AND scope='always';
 UPDATE answers SET value='<expected_ctc_min>', notes='Range <min>-<max> LPA', answered_at=strftime('%Y-%m-%dT%H:%M:%SZ','now'), locked=1
   WHERE question_key='expected ctc' AND scope='always';
 UPDATE answers SET value='<notice_period_days> days', answered_at=strftime('%Y-%m-%dT%H:%M:%SZ','now'), locked=1

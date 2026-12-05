@@ -39,6 +39,7 @@
 
 ## 2. Communication & Messaging Rules
 - **ZERO EMOJIS**: NEVER use emojis in any message, cold outreach, LinkedIn note, or email.
+- **Never Disclose Current Salary**: Do not state, hint at or estimate the candidate's current CTC, current salary or present package in any message, form or profile field. Share only the expected CTC range from `work_facts.expected_ctc_lpa`. If an application form makes current salary mandatory, leave it blank and queue the role for the candidate instead of entering a number.
 - **Honest Positioning, No Shame**: The candidate is open about upskilling and wanting a better package. Never hide it, never apologise for it, never dress it up as something else. The framing is a peer engineer investing in himself and looking for work that pays and stretches him more. State it plainly and move on.
 - **Conversation First, Referral Second**: Never open a new contact with a referral ask. Open with the honest context, the person's work, or a genuine question. Ask for a referral only once a specific, relevant opening exists. A referrer who agrees enters Circle Back as long-term network, not as a queue to be mined.
 - **Messages Priority**: Stage 1 (Inbox Sweep & Replies) is always processed first.
@@ -56,7 +57,7 @@
 ## 3. Candidate Truth & Credentials
 All candidate facts come from **`portfolio/profile.json`**. Nothing in this file is a fact about a person.
 - **Identity**: `identity.full_name`, `identity.phone`, `identity.email`, `identity.current_location`, `identity.linkedin_url`.
-- **Compensation**: `work_facts.current_ctc_lpa`, `work_facts.expected_ctc_lpa`, `work_facts.notice_period_days`.
+- **Compensation**: `work_facts.expected_ctc_lpa`, `work_facts.notice_period_days`. Current salary is never stored and never disclosed.
 - **Experience**: `work_facts.total_experience_years`, `work_facts.current_company`, `work_facts.current_title`, `previous_employment`.
 - **Skills and evidence**: `skills_core`, `skills_technical`, `projects`, `highlights`, `education`, `certifications`.
 - **CV**: `cv.master_pdf` (the only master CV), `cv.master_tex` (its source).
@@ -351,7 +352,7 @@ All candidate facts come from **`portfolio/profile.json`**. Nothing in this file
   - Active Candidate Truth Profile: `portfolio/profile.json`.
 - **Configured Candidate Dimensions**:
   1. *Identity & Contact*: Legal Full Name, Preferred First Name, Email, Phone Number, Calling Availability, Location, LinkedIn URL, Portfolio URL.
-  2. *Compensation Truth*: `work_facts.current_ctc_lpa`, `work_facts.expected_ctc_lpa`, `work_facts.notice_period_days`, `work_facts.current_company`, `work_facts.current_title`.
+  2. *Compensation Truth*: `work_facts.expected_ctc_lpa`, `work_facts.notice_period_days`, `work_facts.current_company`, `work_facts.current_title`. Current salary is never stored and never disclosed.
   3. *Target Roles & Technical Stack*: Role hierarchy priority (DE > DBE > PyE), core technical skills (PostgreSQL, PostGIS, Airflow, FastAPI, Docker).
   4. *Locations & Relocation*: `preferred_locations` and the relocation budget evaluation protocol in section 4.
   5. *CV Asset*: Active PDF resume path in the master CV (`profile.json` → `cv.master_pdf`).
@@ -360,7 +361,7 @@ All candidate facts come from **`portfolio/profile.json`**. Nothing in this file
   - Candidate facts live only in the candidate profile and the database. `AGENTS.md` is policy and must never carry a person's identity, contact details, compensation or CV path.
   - When onboarding or updating candidate parameters, the agent must update:
     1. `portfolio/profile.json`
-    2. `ops-data/career.sqlite` (`answers` table: current CTC, expected CTC, notice period, total experience)
+    2. `ops-data/career.sqlite` (`answers` table: expected CTC, notice period, total experience)
     3. `ops-data/companion-chat.md` and the saved ChatGPT companion thread (`settings.chatgpt_companion_url`) via `[PROJECT SYNC]`
 
 ## 15. Operational Enforcement Boundaries & Technical Limitations
@@ -434,7 +435,7 @@ All candidate facts come from **`portfolio/profile.json`**. Nothing in this file
   - Run when setting up a fresh companion thread, resetting `chatgpt_companion_url`, or when requested by the user (`init chatgpt` / `init gpt`).
   - Persist the chat URL immediately into `career.sqlite` (`settings`) and `ops-data/companion-chat.md`, then bootstrap the thread with full project context:
     1. *Project Architecture & Files*: Workspace purpose (`the candidate` automated job search via browse driving the real Brave browser + `ops-data/career.sqlite`), source-of-truth files (`AGENTS.md`, `portfolio/profile.json`, `portfolio/cv/master.tex`, the master CV (`profile.json` → `cv.master_pdf`)), and the 8-Topic operational architecture with daily targets/caps.
-    2. *Complete Candidate Profile*: Read `portfolio/profile.json` and summarize it faithfully: `work_facts.total_experience_years`, `previous_employment`, `skills_core`, `skills_technical`, `projects`, `highlights`, `work_facts.current_ctc_lpa`, `work_facts.expected_ctc_lpa`, `work_facts.notice_period_days`, `preferred_locations`. Never carry a fact that is not in the profile.
+    2. *Complete Candidate Profile*: Read `portfolio/profile.json` and summarize it faithfully: `work_facts.total_experience_years`, `previous_employment`, `skills_core`, `skills_technical`, `projects`, `highlights`, `work_facts.expected_ctc_lpa`, `work_facts.notice_period_days`, `preferred_locations`. Never carry a fact that is not in the profile.
     3. *Strict Responsibility Split*: The agent owns job discovery, portal browsing, full JD inspection, ATS applications, SQLite tracking, recipient verification, and all dispatch decisions. The ChatGPT companion provides (a) **Reply Review & Wording**, (b) **the candidate's Direct Interactive Research Interface**, and (c) advisory web research for Topic 4 HR/Talent Acquisition prospect identification and cold-email refinement. ChatGPT may recommend a contact and draft, but the agent independently verifies the contact/source and decides whether to send under the existing rules; ChatGPT never independently approves or dispatches messages or decides which jobs to apply to.
     4. *Mandatory Messaging Rules*: ZERO EMOJIS, NEVER Self-Disqualify Upfront, Mentor-First Peer Model (1–3 Slack-like sentences on LinkedIn, ultra-slim emails), 0–6 yr bracket + Title Agnosticism, Full JD Inspection Gate, Role-Suggestion Approval Safeguard, Categories A/B/C/D, Strict CV De-Duplication, Data Engineer Seniority Exception.
     5. *Core Voice & Personality Principle*: ChatGPT interacts with the candidate every day and knows his authentic personality and natural communication style. The core goal of ChatGPT initialization and reply review is to blend **the candidate's real personal voice ("how the candidate himself would genuinely write a message")** with **every operational guardrail above**—never stiff corporate robot prose or generic AI templates.
@@ -678,7 +679,7 @@ The ChatGPT companion thread carries a running memory summary of the candidate: 
 ### 23.3 How memory is treated
 Memory is an **AI-generated summary, not a source of truth**. Every line is a claim to be checked, never a fact to be copied.
 
-- Never change `total_experience_years`, `current_ctc_lpa`, `expected_ctc_lpa`, `notice_period_days`, `date_of_birth` or identity fields from memory alone. Those need an explicit candidate statement.
+- Never change `total_experience_years`, `expected_ctc_lpa`, `notice_period_days`, `date_of_birth` or identity fields from memory alone. Those need an explicit candidate statement.
 - Safe to propose without asking: a new skill, tool, certification, project, preference or location wording.
 - A conflict between memory and the profile is a **question**, not an edit. Record both versions.
 - A detail memory does not state is written as `null` with a note. Never fill a gap by inference.
@@ -693,7 +694,7 @@ A sync run writes `ops-data/profile-pending.json`:
   "source": "companion-memory",
   "changes": [{ "path": "skills_technical.frameworks", "action": "add", "value": "React", "why": "memory lists the application stack" }],
   "questions": [{ "path": "previous_employment[0].title", "profile": "...", "memory": "...", "ask": "Which is the official designation?" }],
-  "unchanged_sensitive": ["total_experience_years", "current_ctc_lpa", "notice_period_days"]
+  "unchanged_sensitive": ["total_experience_years", "notice_period_days"]
 }
 ```
 
@@ -701,6 +702,6 @@ A sync run writes `ops-data/profile-pending.json`:
 
 ### 23.5 After approval
 1. Apply only the approved entries. Leave `_verify` populated for anything still unconfirmed.
-2. Mirror any changed candidate truth into the `answers` table (`current ctc`, `expected ctc`, `notice period`, `total experience`).
+2. Mirror any changed candidate truth into the `answers` table (`expected ctc`, `notice period`, `total experience`).
 3. If a truth change touches name, phone, email, CTC, notice period, locations or role priority, update `AGENTS.md` sections 2, 3 and 4 as well.
 4. Never edit the CV PDF from a sync. CV changes need the candidate in the loop.

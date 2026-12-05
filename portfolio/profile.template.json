@@ -20,7 +20,6 @@
   },
   "work_facts": {
     "total_experience_years": null,
-    "current_ctc_lpa": null,
     "expected_ctc_lpa": {
       "min": null,
       "max": null
@@ -68,7 +67,7 @@
     "recruiter_email": "Dear Hiring Team,\n\nI am writing regarding open opportunities with your engineering team.\n\nQuick overview of my relevant experience:\n{core_skills_summary}\n\nI have attached my CV for your review. I would welcome the opportunity to connect and discuss how my background can contribute to your team.\n\nRegards\n{full_name}\n{phone}\n{email}",
     "connect_note": "Hi {first_name}, I work in {primary_skill} and I am exploring {role_family} roles. Would value staying connected.",
     "reply_notice": "{notice_period_days} days notice, and I can discuss an earlier release if the role needs it.",
-    "reply_ctc": "Current CTC is {current_ctc_lpa} LPA and I am targeting {expected_ctc_min}-{expected_ctc_max} LPA.",
+    "reply_ctc": "I am targeting {expected_ctc_min}-{expected_ctc_max} LPA based on my experience and the scope of the role. Happy to discuss the full package.",
     "reply_location": "I am based in {current_location} and open to {preferred_locations}."
   }
 }

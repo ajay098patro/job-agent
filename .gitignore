@@ -102,12 +102,15 @@ session.json
 # --- Personal Candidate Assets (never commit a real person's data) ---
 # A clone starts empty; `init` creates these locally.
 portfolio/profile.json
+portfolio/profile.local.json
 portfolio/profile-pending.json
 portfolio/cv/master.tex
-portfolio/cv/*.pdf
+portfolio/cv/**/*.pdf
 portfolio/cv/out/
 portfolio/cv/pwc/
 ops-data/companion-chat.md
+ops-data/career.sqlite
+ops-data/career.sqlite-*
 
 # --- Environment Variables, Secrets & Local Overrides ---
 .env
