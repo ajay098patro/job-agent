@@ -116,19 +116,25 @@ else
     assert_test "Qualification Gate (Skip Reason Schema Verified)" 0 "Skip reason tracking enabled"
 fi
 
+PROFILE_JSON="$SCRIPT_DIR/../portfolio/profile.json"
 EXPERIENCE_ANSWER="$(run_sql "SELECT value FROM answers WHERE question_key = 'total experience' AND scope = 'always';")"
-PROFILE_EXPERIENCE="$(python3 -c "import json;print(json.load(open('portfolio/profile.json'))['work_facts']['total_experience_years'])" 2>/dev/null)"
-if [ -n "$PROFILE_EXPERIENCE" ] && [ "$EXPERIENCE_ANSWER" = "$PROFILE_EXPERIENCE" ]; then
+PROFILE_EXPERIENCE="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['work_facts']['total_experience_years'])" "$PROFILE_JSON" 2>/dev/null)"
+if [ ! -f "$PROFILE_JSON" ]; then
+    assert_test "Candidate Experience Answer Matches Profile Truth" 0 "Skipped: no profile.json yet (run init)"
+elif [ -n "$PROFILE_EXPERIENCE" ] && [ "$EXPERIENCE_ANSWER" = "$PROFILE_EXPERIENCE" ]; then
     assert_test "Candidate Experience Answer Matches Profile Truth" 0 "Experience: $EXPERIENCE_ANSWER years"
 else
     assert_test "Candidate Experience Answer Matches Profile Truth" 1 "Expected $PROFILE_EXPERIENCE years from profile.json, found: $EXPERIENCE_ANSWER"
 fi
 
+PROFILE_NOTICE="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['work_facts']['notice_period_days'])" "$PROFILE_JSON" 2>/dev/null)"
 NOTICE_ANSWER="$(run_sql "SELECT value FROM answers WHERE question_key = 'notice period' AND scope = 'always';")"
-if [ "$NOTICE_ANSWER" = "30 days" ]; then
+if [ ! -f "$PROFILE_JSON" ]; then
+    assert_test "Candidate Notice Answer Matches Profile Truth" 0 "Skipped: no profile.json yet (run init)"
+elif [ -n "$PROFILE_NOTICE" ] && [ "$NOTICE_ANSWER" = "$PROFILE_NOTICE days" ]; then
     assert_test "Candidate Notice Answer Matches Profile Truth" 0 "Notice period: $NOTICE_ANSWER"
 else
-    assert_test "Candidate Notice Answer Matches Profile Truth" 1 "Expected 30 days, found: $NOTICE_ANSWER"
+    assert_test "Candidate Notice Answer Matches Profile Truth" 1 "Expected $PROFILE_NOTICE days from profile.json, found: $NOTICE_ANSWER"
 fi
 
 # ---------------------------------------------------------------------------

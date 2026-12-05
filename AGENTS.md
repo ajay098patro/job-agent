@@ -29,55 +29,55 @@
 - **Direct Message Dispatch Mode (`approval_mode = 'none'`)**:
   - Under `approval_mode = 'none'`, outbound messages may generally be dispatched directly after reserving the action and verifying delivery.
   - **Role-Suggestion Approval Safeguard**: Candidate approval is required only before sending an agent-selected role suggestion to a referrer in exactly these two situations:
-    1. The contact explicitly asks Ajay to find/select and share a specific opening or job ID for referral.
-    2. The contact has agreed to Circle Back, and Ajay is being sent a newly found matching role as that circle-back follow-up.
-  - For either situation, inspect the complete JD, then show Ajay the exact title, company, location, requisition ID, direct URL, experience requirement, concise match assessment, and proposed message. Send only the exact role and draft Ajay approves. Approval permits direct dispatch without asking again; if the role or message materially changes, request approval again.
+    1. The contact explicitly asks the candidate to find/select and share a specific opening or job ID for referral.
+    2. The contact has agreed to Circle Back, and the candidate is being sent a newly found matching role as that circle-back follow-up.
+  - For either situation, inspect the complete JD, then show the candidate the exact title, company, location, requisition ID, direct URL, experience requirement, concise match assessment, and proposed message. Send only the exact role and draft the candidate approves. Approval permits direct dispatch without asking again; if the role or message materially changes, request approval again.
   - This is approval for the specific role suggestion only. Asking permission to circle back, any other referral conversation, routine outreach, inbound replies, and responding about a specific role already supplied by the contact do not require this safeguard and follow `approval_mode`. After any approved or directly permitted send, record delivery and update contact stage only after verification.
-- **CV Attachment Standard**: Native-board applications and general outreach use only `portfolio/cv/Ajay_Patro_CV.pdf`. For an ATS role, a role-specific CV may be used only when Ajay explicitly approves the exact role and the exact reviewed draft path; otherwise use the master CV. Never upload an unreviewed or unrelated variant.
+- **CV Attachment Standard**: Native-board applications and general outreach use only the master CV (`profile.json` → `cv.master_pdf`). For an ATS role, a role-specific CV may be used only when the candidate explicitly approves the exact role and the exact reviewed draft path; otherwise use the master CV. Never upload an unreviewed or unrelated variant.
 - **Clean Overlays**: Always clear overlays or popups before attempting clicks.
 - **Form Filling Boundaries**: Form filling must use standard inputs and keys; direct DOM mutation without triggering events is prohibited.
 
 ## 2. Communication & Messaging Rules
 - **ZERO EMOJIS**: NEVER use emojis in any message, cold outreach, LinkedIn note, or email.
-- **Honest Positioning, No Shame**: Ajay is open about upskilling and wanting a better package. Never hide it, never apologise for it, never dress it up as something else. The framing is a peer engineer investing in himself and looking for work that pays and stretches him more. State it plainly and move on.
+- **Honest Positioning, No Shame**: The candidate is open about upskilling and wanting a better package. Never hide it, never apologise for it, never dress it up as something else. The framing is a peer engineer investing in himself and looking for work that pays and stretches him more. State it plainly and move on.
 - **Conversation First, Referral Second**: Never open a new contact with a referral ask. Open with the honest context, the person's work, or a genuine question. Ask for a referral only once a specific, relevant opening exists. A referrer who agrees enters Circle Back as long-term network, not as a queue to be mined.
 - **Messages Priority**: Stage 1 (Inbox Sweep & Replies) is always processed first.
 - **Ultra-Slim Email Template**: Recruiter cold emails must be ultra-slim and high-density:
   - 1-line hook/context.
-  - Quick overview of relevant experience (specifically highlight 2.25 years hands-on experience in PostgreSQL & PostGIS, spatial schemas, GiST indexing, query optimization, and Python backend ETL).
+  - Two-line overview of the most relevant experience, drawn from `portfolio/profile.json` (`work_facts.total_experience_years`, `skills_core`, `skills_technical`, `highlights`). Highlight the stack the role actually asks for; never paste a fixed skill list.
   - NO bulky "Key Details" (CTC/Notice) block in the cold email body.
-  - Resume attachment (`Ajay_Patro_CV.pdf`).
-  - Single consistent signature:
-    Regards  
-    Ajay Kumar Patro  
-    +91-7894464335  
-    ajay789patro@outlook.com
+  - Resume attachment (the master CV).
+  - Signature rendered from `profile.json` `identity.full_name`, `identity.phone`, `identity.email`, in the form:
+    Regards
+    {full_name}
+    {phone}
+    {email}
 
 ## 3. Candidate Truth & Credentials
-- **Name**: Ajay Kumar Patro
-- **Phone**: +91-7894464335 (matching resume and Outlook signature)
-- **Email**: ajay789patro@outlook.com (dispatched from Outlook)
-- **Current CTC**: ₹3.6 LPA
-- **Expected CTC**: ₹10–13 LPA
-- **Notice Period**: 30 days. Early release is negotiable only if confirmed; do not state a 15-day availability.
-- **CV Path**: `portfolio/cv/Ajay_Patro_CV.pdf` (relative to workspace root)
+All candidate facts come from **`portfolio/profile.json`**. Nothing in this file is a fact about a person.
+- **Identity**: `identity.full_name`, `identity.phone`, `identity.email`, `identity.current_location`, `identity.linkedin_url`.
+- **Compensation**: `work_facts.current_ctc_lpa`, `work_facts.expected_ctc_lpa`, `work_facts.notice_period_days`.
+- **Experience**: `work_facts.total_experience_years`, `work_facts.current_company`, `work_facts.current_title`, `previous_employment`.
+- **Skills and evidence**: `skills_core`, `skills_technical`, `projects`, `highlights`, `education`, `certifications`.
+- **CV**: `cv.master_pdf` (the only master CV), `cv.master_tex` (its source).
+- **Never invent a fact that is not in the profile or the master CV.** If a field is `null` or missing, ask the candidate; never guess.
 
 ## 4. Location & Relocation Behavioral Protocol
-- **Primary Preferences**: Hyderabad, Bengaluru, Chennai, Remote/Hybrid (immediately open and flexible at baseline ₹10–13 LPA).
-- **All Other Locations Across India (e.g., Guwahati, Delhi/NCR, Pune, Mumbai, Kolkata, etc.)**: Do NOT reject any location. The candidate is permissive and open to relocating anywhere in India, but moving outside the primary South hubs requires a higher budget/compensation package than the standard baseline to justify the relocation.
-- **Negotiation Response**: When asked *"Can you relocate to [City]?"* (outside HYD/BLR/Chennai), respond permissively: express openness to consider it depending on the overall opportunity, and inquire about the role scope, budget/compensation package on offer, and relocation assistance so we can evaluate and decide.
-- **Trigger Condition**: Only bring up this relocation/compensation evaluation inquiry if the recruiter or hiring manager specifically asks about location/relocation.
+- **Primary Preferences**: `preferred_locations` in `portfolio/profile.json`. Treat the first entries as the immediate-fit hubs and the rest as acceptable with evaluation.
+- **All Other Locations**: Do NOT reject a location outright unless the profile says so. The default posture is permissive: open to relocating for the right role, with compensation and relocation support taken into account.
+- **Negotiation Response**: When asked *"Can you relocate to [City]?"* outside the primary hubs, respond permissively: express openness depending on the overall opportunity, and ask about role scope, budget/compensation on offer, and relocation assistance so the decision can be evaluated.
+- **Trigger Condition**: Only raise the relocation/compensation evaluation when the recruiter or hiring manager specifically asks about location or relocation.
 
 ## 5. Mandatory Historical Message Inspection & Intent-Driven Conversational Classification Gate
 - **NEVER Message Without Full History Inspection**: The agent must **NEVER** send a message or reply to ANY contact without reading, parsing, and inspecting the **entire historical conversation transcript** from Turn 1 to the end. This prevents misinterpreting messages, contradicting past statements, or missing critical invitations.
-- **Deleted or Retracted Message Safeguard**: If Ajay deletes, retracts, or reports dissatisfaction with a message, treat that message as withdrawn and never recreate it automatically. Before any future reply to that contact, re-read the complete current thread from Turn 1, distinguish the current visible conversation from stale database or sweep notes, reassess any referenced job by its full JD, and draft from the latest verified context. A deleted message is not evidence of the contact's current intent.
+- **Deleted or Retracted Message Safeguard**: If the candidate deletes, retracts, or reports dissatisfaction with a message, treat that message as withdrawn and never recreate it automatically. Before any future reply to that contact, re-read the complete current thread from Turn 1, distinguish the current visible conversation from stale database or sweep notes, reassess any referenced job by its full JD, and draft from the latest verified context. A deleted message is not evidence of the contact's current intent.
 - **Intent-Driven Conversational Classification (Not Scriptable/Regex Rules)**:
   Conversational responses require deep, nuanced intent understanding. The agent must evaluate the contact's tone, actual context, and underlying intent, classifying the interaction into one of 4 dedicated categories:
   1. **Category A: Immediate Active Referral Lead (Direct Referrer Action)**:
-     - **Intent**: The contact actively invites Ajay to share job links, check their portal/LinkedIn for vacancies, or explicitly offers to refer him (e.g. Shivam Parashari saying *"Please check the vacancies on the portal or linkedin and let me know if there is anything that matches your skillset"*).
+     - **Intent**: The contact actively invites the candidate to share job links, check their portal/LinkedIn for vacancies, or explicitly offers to refer him (for example, a contact saying *"Please check the vacancies on the portal or linkedin and let me know if there is anything that matches your skillset"*).
      - **Mandatory Full JD Inspection Gate (Never by Title Alone)**: The agent MUST NOT pick roles based on title alone. It is a mandatory hard rule to open and read the **entire Job Description (JD)** text for available openings across the company's portal.
      - **Dual Resolution Paths**:
-       - *True Technical Match Found*: If the contact explicitly asks Ajay to find/select and share a suitable role or job ID for referral, use the Role-Suggestion Approval Safeguard above. If the contact already supplied the specific opening, or the message is otherwise an ordinary response, follow `approval_mode`. Attach the master `Ajay_Patro_CV.pdf` only if it has not already been shared in the conversation. Set `contacts.stage = 'links_sent'` only after dispatch is verified.
+       - *True Technical Match Found*: If the contact explicitly asks the candidate to find/select and share a suitable role or job ID for referral, use the Role-Suggestion Approval Safeguard above. If the contact already supplied the specific opening, or the message is otherwise an ordinary response, follow `approval_mode`. Attach the master CV only if it has not already been shared in the conversation. Set `contacts.stage = 'links_sent'` only after dispatch is verified.
        - *No True Match / High Seniority Only*: If an exhaustive audit of all active openings reveals NO role matching his profile (e.g., all active roles demand > 5–6 yrs such as 7–10 yrs, or focus on unrelated domains like firmware/hardware), **NEVER send a weak, marginal, or mismatched role**. Sending a mismatched role damages credibility. Instead, execute the **Mature Honest Circle-Back Protocol**: candidly and respectfully explain that all currently active roles require higher seniority (5–8+ yrs) or different domains, thank them for their willingness to refer, and ask:
          *"is it ok if I circle back to you? I will keep an eye on open roles, and if an opening opens up that matches my profile, I'll reach back out to you for a referral if that works for you."*
          This demonstrates technical maturity and deep professional respect for the referrer's internal equity. Send the circle-back permission request directly under `approval_mode`; it does not require candidate approval. Record `contacts.stage = 'second_ask_sent'` while awaiting the contact's consent; transition to **Topic 8: Circle Back** (`contacts.stage = 'agreed_to_refer'`) and star the conversation only after an affirmative reply. If an aligned role later appears, use the Role-Suggestion Approval Safeguard before proposing that role.
@@ -89,30 +89,30 @@
        1. Immediately add them to **Topic 8: Circle Back** (`contacts.stage = 'agreed_to_refer'`) only after the contact's affirmative reply. Before that, use `contacts.stage = 'second_ask_sent'` to record that permission is pending.
        2. Star their conversation in LinkedIn messaging using the "Star conversation" button so they are tracked under the **Starred** filter.
        3. Record company details and career page in `career.sqlite` (`research_notes`).
-       4. Conversation transitions to **REST** (no redundant messages sent). **H33 now applies permanently**: every future message to this contact needs Ajay's approval first.
+       4. Conversation transitions to **REST** (no redundant messages sent). **H33 now applies permanently**: every future message to this contact needs the candidate's approval first.
   3. **Category C: Mentorship & Overly Helpful Contacts (Personal Engagement Queue)**:
      - **Intent**: The contact goes beyond a referral or polite response—offering guidance, career advice, personal mentorship, portfolio/mock review, or interview preparation.
      - **Protocol**: Star their conversation in LinkedIn messaging (`Starred` filter). Do NOT automate outbound replies with canned templates.
-     - **Human Review Reporting**: Add them to a dedicated **Mentorship & Personal Engagement Queue** report at the end of the run (alongside the manual job application queue) so Ajay can personally review and interact with them directly.
+     - **Human Review Reporting**: Add them to a dedicated **Mentorship & Personal Engagement Queue** report at the end of the run (alongside the manual job application queue) so the candidate can personally review and interact with them directly.
   4. **Category D: Terminal Rest (Hard Stops & Conversational Closures)**:
      - **Intent**: The contact displays explicit disinterest (*"Not interested"*, *"Please don't message me"*, rude rejections), or sends only a standalone emoji reaction (`👍`, `🙏`, `👏`, `😊`) with no text.
-     - **Protocol**: Say a brief polite thank you or remain at strict **TERMINAL REST**. Do NOT reply. If the contact has ALREADY agreed to circle back (e.g., Sanyam Singhi), the conversation remains at **REST**.
-- **Strict CV De-Duplication**: If `Ajay_Patro_CV.pdf` was already shared anywhere in the previous history of the conversation, **NEVER** re-attach or re-send the CV.
+     - **Protocol**: Say a brief polite thank you or remain at strict **TERMINAL REST**. Do NOT reply. If the contact has ALREADY agreed to circle back, the conversation remains at **REST**.
+- **Strict CV De-Duplication**: If the master CV was already shared anywhere in the previous history of the conversation, **NEVER** re-attach or re-send the CV.
 - **Mentor-First, Relationship-Driven Peer Protocol (No-Pressure Networking & No Upfront Self-Disqualification)**:
   - **NEVER Self-Disqualify Upfront**: When a contact mentions an opening with higher seniority (e.g., 5–8 yrs), NEVER automatically reject yourself or dismiss the opportunity with generic canned excuses.
   - **Company & Role Due Diligence Before Responding**: Always research the company's tech stack, current business verticals (e.g., healthcare vs other sectors), and full range of team openings (including Associate Data Engineer / Data Engineer 1–4 yr roles) before deciding on conversational strategy.
   - **Drop the Transactional Pressure**: Once initial connection is made, do NOT hound contacts for referrals or keep bringing up specific job openings. Pestering for referrals after a conversation starts is off-putting.
-  - **The Peer/Mentor Conversation Principle**: Treat them as respected senior peers and mentors. Focus conversation on their company, their day-to-day role, their team's engineering culture, and their tech stack (e.g., internal platforms vs client delivery). Let them know Ajay as a person and capable engineer first. Natural referrals follow from genuine relationships, not transactional badgering.
+  - **The Peer/Mentor Conversation Principle**: Treat them as respected senior peers and mentors. Focus conversation on their company, their day-to-day role, their team's engineering culture, and their tech stack (e.g., internal platforms vs client delivery). Let them know the candidate as a person and capable engineer first. Natural referrals follow from genuine relationships, not transactional badgering.
 
 ## 6. Multi-Platform Job Application Protocol, LinkedIn External Link Mandate & Limit Failover
 - **LinkedIn Dual-Route Evaluation (Easy Apply + External Job Links)**:
   - Process LinkedIn Easy Apply openings under Topic 1.
   - Treat external ATS links as research-first under the attached playbook: inspect the original listing, read the complete JD, deduplicate, shortlist and draft. Do not apply during research.
-  - After Ajay explicitly approves the exact researched role (title, company, location/requisition and URL), the orchestrator may hand it to the ATS application phase. That phase reserves `apply_portal`, uses the master CV or the exact reviewed role-specific CV path Ajay approved, prefills truthfully, and verifies submission evidence.
+  - After the candidate explicitly approves the exact researched role (title, company, location/requisition and URL), the orchestrator may hand it to the ATS application phase. That phase reserves `apply_portal`, uses the master CV or the exact reviewed role-specific CV path the candidate approved, prefills truthfully, and verifies submission evidence.
 - **LinkedIn Limit Detection & Immediate Failover**: When LinkedIn displays *"We limit daily submissions to maintain quality and prevent bots"*, or when Easy Apply modals fail to open due to account caps, halt LinkedIn Easy Apply for the day and continue Naukri/Indeed applications. An ATS role still requires exact-role approval before application.
 - **Execution Order**:
   1. **Naukri First**: Process matching applications on Naukri.com across Data Engineering, Database Engineering, Python Backend, and PostGIS openings.
-   2. **LinkedIn external links / Direct ATS**: Run source-first research. Apply only after Ajay explicitly approves the exact researched role; unapproved roles remain research-only.
+   2. **LinkedIn external links / Direct ATS**: Run source-first research. Apply only after the candidate explicitly approves the exact researched role; unapproved roles remain research-only.
 - **Dedicated Tab Rule**: Always open dedicated tabs (`await context.newPage()`) and close them when finished.
 
 ## 7. Hard Reject Roles & Qualification Gates
@@ -121,16 +121,16 @@
   - **Title Flexibility**: NEVER disqualify or skip a role simply because the title includes `Senior` (e.g. `Senior SDE`, `Senior DE`, `Senior SRE`, `Senior Software Engineer`, `Software Engineer Specialist`). The candidate is explicitly open to being considered for senior titles up to the 5–6 year experience bracket.
   - **Universal JD-Based Matching Mandate (Direct Applications & Referrals)**:
     - *Discovery Hook vs Decision Truth*: Job titles are purely initial discovery and search hooks across job boards and ATS sites. Under NO circumstances may a role be approved or rejected based on title alone.
-    - *Universal JD Decision*: For board applications, the final decision to apply is determined strictly by the full JD. For ATS source-first research, the decision is to shortlist or reject; no ATS application or prefill is performed. When a referrer asks Ajay to find a suitable opening / job ID for them to refer, use the Role-Suggestion Approval Safeguard before sending the agent-selected role; approval of one role does not authorize another.
+    - *Universal JD Decision*: For board applications, the final decision to apply is determined strictly by the full JD. For ATS source-first research, the decision is to shortlist or reject; no ATS application or prefill is performed. When a referrer asks the candidate to find a suitable opening / job ID for them to refer, use the Role-Suggestion Approval Safeguard before sending the agent-selected role; approval of one role does not authorize another.
     - *The Absolute Referral Mandate*: While mandatory for applications, for the referral side (Topic 5, 6, & 8), the full JD is an absolute, non-negotiable mandate. The agent must NEVER send any requisition or link to a referrer without parsing the entire JD text in the browser and confirming 100% technical and experience bracket match.
-  - **Mandatory JD Tech-Stack Truth Gate**: The true deciding factor is NEVER the job title—it is the **actual technical stack and responsibilities inside the Job Description (JD)**. The agent must parse the full JD text and match against Ajay's core engineering areas:
+  - **Mandatory JD Tech-Stack Truth Gate**: The true deciding factor is NEVER the job title—it is the **actual technical stack and responsibilities inside the Job Description (JD)**. The agent must parse the full JD text and match against the candidate's core engineering areas:
     1. *PostgreSQL & Relational Databases*: SQL optimization, indexing (B-tree, GiST), schema modeling, stored procedures, EXPLAIN analysis.
     2. *ETL & Data Pipelines*: Apache Airflow DAGs, batch/stream data extraction, validation, and transformations.
     3. *Python Backend Engineering*: FastAPI, REST APIs, Python data processing scripts, Docker.
     4. *Geospatial Data Engineering (Domain evidence)*: PostGIS, spatial SQL, GeoPandas, GDAL, QGIS, spatial vector tiles.
   - **Domain Disqualification in JD**: Even if a title sounds relevant, reject immediately if the JD demands unrelated domains (firmware, hardware, embedded C++, kernel/OS, frontend React/CSS, mainframe, mobile, pure cloud infra DevOps without data pipelines).
 - **Experience Requirement Gate**:
-  - Candidate truth: **2.25 Years Experience**, backed by exceptional depth in PostgreSQL, PostGIS, spatial schemas, query optimization, Apache Airflow ETL, and Python backend engineering.
+  - Candidate truth: `work_facts.total_experience_years` from `portfolio/profile.json`, backed by the concrete evidence in `skills_core`, `projects` and `highlights`.
   - **Permitted Experience Bracket**: Candidate explicitly authorizes targeting roles up to **5–6 years experience** based on qualification quality, technical depth, and hands-on production engineering delivery.
   - Reject only roles strictly requiring **> 6 years experience** (e.g., 7–10+ years, Principal, Director, VP) with `fit_score <= 30`, `status = 'skipped'`, `granular_status = 'skipped'`, and `skip_reason = 'seniority_beyond_6yr_limit'`.
   - Openly shortlist and apply to matching roles in the **0–6 years experience bracket**.
@@ -156,28 +156,28 @@
 - **Dedicated Mentorship & Personal Engagement Queue**:
   - After every run, explicitly report all contacts identified as Category C (contacts who offered mentorship, career guidance, advice, or interview preparation).
   - List Name, Company/Headline, LinkedIn thread link, and their specific offer/message.
-  - These contacts are **Starred** on LinkedIn and reserved exclusively for Ajay's personal human interaction (no automated replies).
+  - These contacts are **Starred** on LinkedIn and reserved exclusively for the candidate's personal human interaction (no automated replies).
 - **Hard Gate**: Never finish a run without presenting both the manual application queue and the mentorship queue so the candidate can immediately act.
 
 ## 10. Queued Job Opening & Prefill Protocol
 - **Mandatory Prefill for Queued Jobs**: Every active-board or explicitly authorized ATS job placed into the manual application queue (`status = 'needs_input'` or `granular_status = 'awaiting_user_info' / 'awaiting_authorization'`) MUST be actively opened, inspected, and 100% prefilled by the agent before handing off. Unapproved ATS research never creates an application queue item.
 - **Dedicated Tab per Queued Role**: For jobs in the manual application queue (`granular_status = 'awaiting_user_info'`), open a dedicated browser tab (`await context.newPage()`) for each actionable job application URL.
-- **Maximum Autonomous Prefill**: For native-board applications, attach only the master `Ajay_Patro_CV.pdf`. For explicitly authorized ATS applications, attach only the master CV or the exact reviewed role-specific CV path Ajay approved for that role. Never type passwords or OTPs; use human handoff for login, 2FA, CAPTCHA or SSO.
-- **ATS Research Hand-Off**: Before approval, report the original listing URL, complete-JD fit, exact blocker and contact/draft status without applying. After Ajay approves that exact role, the orchestrator may open the application flow and submit or queue it under `apply_portal`.
+- **Maximum Autonomous Prefill**: For native-board applications, attach only the master CV. For explicitly authorized ATS applications, attach only the master CV or the exact reviewed role-specific CV path the candidate approved for that role. Never type passwords or OTPs; use human handoff for login, 2FA, CAPTCHA or SSO.
+- **ATS Research Hand-Off**: Before approval, report the original listing URL, complete-JD fit, exact blocker and contact/draft status without applying. After the candidate approves that exact role, the orchestrator may open the application flow and submit or queue it under `apply_portal`.
 
 ## 11. Role Hierarchy & Candidate Profile Optimization
 - **Role Priority Hierarchy**: **Data Engineer (DE) > Database Engineer (DBE) > Python Developer (PyE) > SDE Backend / Data Platform Engineer**. Search and evaluate general data engineering, database, and Python backend openings without requiring GIS/PostGIS terms; treat GIS/geospatial as secondary specialization evidence. Start with the general signatures in `ops-data/signatures.json`, then rotate through spatial/domain-specific searches.
 - **GIS Status**: GIS/Geospatial is secondary domain evidence, NOT the primary filter or identity. Always prioritize general Data Engineering, Database Engineering, and Python backend engineering openings across all platforms.
-- **Experience Truth**: 2.25 Years hands-on experience.
+- **Experience Truth**: `work_facts.total_experience_years` from `portfolio/profile.json`.
 - **Profile Optimization Guidance (Naukri, LinkedIn, Indeed, ATS Portals)**:
   1. *Research & Role Alignment*: Target roles: Data Engineer, Database Engineer, Python Backend Developer, ETL Developer, SDE Backend.
-  2. *Resume Headline*: High-density keyword headline: `Data Engineer | Database Engineer | Python Backend Developer | PostgreSQL, SQL Query Optimization, Airflow, ETL Pipelines, FastAPI, OAuth2/OIDC | 2.25 Yrs Exp | Notice: 30 Days`.
-  3. *Profile Summary*: "About Me" and "What I Build" structure with concrete technical evidence (Airflow pipelines, PostgreSQL/PostGIS architecture, GiST/B-tree indexing, query optimization, pgBackRest PITR, FastAPI backend, Keycloak/APISIX auth integration).
-  4. *Key Skills*: Data Engineering, ETL, PostgreSQL, SQL Query Optimization, Apache Airflow, Python, PostGIS, FastAPI, Docker, OAuth2/OIDC, Keycloak, OpenFGA, APISIX.
-  5. *Employment Framing*: Frame responsibilities to highlight backend ETL, data pipelines, schema optimization, and database architecture.
-  6. *Projects & Career Evidence*: Present the automated Airflow ETL ingestion pipelines, vector tile API integration (APISIX + Keycloak + OpenFGA), and high-throughput PostgreSQL query optimization as primary proof points.
-  7. *Career Profile Preferences*: Preferred Roles: Data Engineer, Database Engineer, Python Developer, SDE Backend, ETL Developer; Preferred Locations: Hyderabad, Bengaluru, Chennai, Remote; Salary: ₹10–13 LPA.
-  8. *Basic Details & Availability*: 2.25 Years, 30 days notice period (early release only if confirmed).
+  2. *Resume Headline*: High-density keyword headline built from `target_roles`, `skills_core` and `work_facts.notice_period_days`, in the form `Role | Role | Core Skills | <years> Yrs Exp | Notice: <days> Days`.
+  3. *Profile Summary*: "About Me" and "What I Build" structure with concrete technical evidence taken from `highlights` and `projects`.
+  4. *Key Skills*: `skills_core` plus `skills_technical`; use the profile's own wording, never a fixed list.
+  5. *Employment Framing*: Frame responsibilities from `previous_employment` toward the role family being applied for.
+  6. *Projects & Career Evidence*: Lead with the `projects` entries that best match the role, and never present a project that is not in the profile.
+  7. *Career Profile Preferences*: Preferred Roles: `target_roles`; Preferred Locations: `preferred_locations`; Salary: `work_facts.expected_ctc_lpa`.
+  8. *Basic Details & Availability*: `work_facts.total_experience_years`, `work_facts.notice_period_days` notice period (early release only if confirmed).
 
 ## 12. Database Administration & Interaction Policy (Native SQLite CLI)
 - **Primary Database Path**: `ops-data/career.sqlite` (relative to workspace root; single authoritative production database).
@@ -195,15 +195,15 @@
   10. Report database errors explicitly rather than silently attempting alternative database files.
 
 ## 13. Unified 8-Topic Architecture & Operational Commands (Markdown-Governed Architecture)
-- **Pre-stage: Source-First Research (Section 22)**: an optional research-and-draft pass that runs before the topics. It finds fresh roles on employer ATS domains and produces a shortlist plus drafts; it never applies on its own. An exact role may be handed to the application phase only after Ajay's explicit approval.
+- **Pre-stage: Source-First Research (Section 22)**: an optional research-and-draft pass that runs before the topics. It finds fresh roles on employer ATS domains and produces a shortlist plus drafts; it never applies on its own. An exact role may be handed to the application phase only after the candidate's explicit approval.
 - **Unified 8-Topic Operational Architecture**:
   Per candidate directive, all search, outreach, and application channels are consolidated into 8 dedicated operational topics:
-  1. **Topic 1: Job Boards (Naukri + LinkedIn Easy Apply + Indeed)**: Active high-speed native job board applications (`apply_naukri`: 35/day, `apply_linkedin`: 25/day, `apply_indeed`: 15/day). Indeed is an active primary board. No other native job boards are active unless Ajay explicitly reactivates them. Direct employer ATS portals are handled separately under Topic 2 using the attached ATS playbook.
+  1. **Topic 1: Job Boards (Naukri + LinkedIn Easy Apply + Indeed)**: Active high-speed native job board applications (`apply_naukri`: 35/day, `apply_linkedin`: 25/day, `apply_indeed`: 15/day). Indeed is an active primary board. No other native job boards are active unless the candidate explicitly reactivates them. Direct employer ATS portals are handled separately under Topic 2 using the attached ATS playbook.
   2. **Topic 2: ATS Source-First Research (Company Career Portals & LinkedIn External Job Links)**: Follow the attached playbook across Greenhouse, Lever, Ashby, Workday, Workable, SmartRecruiters, iCIMS, Jobvite, Recruitee and JazzHR. Produce up to 10 JD-verified shortlists and personalized drafts. Never apply during research; exact approved roles may enter the ATS application phase.
   3. **Topic 3: Post-Based Job Mail**: Targeted email applications sent directly to recruiters/hiring teams from live hiring posts that request resumes via email (priority email track).
      - **Harvesting Protocol**: Execute resilient compound searches across LinkedIn content (`/search/results/content/`) using queries from `ops-data/signatures.json` (`post_signatures`), sorting by newest (`&sortBy="date_posted"`). Run the general Data Engineering/ETL post signature as a primary search; keep geospatial-specific signatures as an additional stream, not a prerequisite.
      - **Resilient Query Standard**: Never use brittle 3-word exact-phrase quotes like `"share your resume"` (which fail completely when recruiters write *"share their updated resumes"*, *"drop CV"*, or *"email resumes to"*). Instead, combine role and stack terms (`"Data Engineer" OR "Python"` + `"Geospatial" OR "PostGIS" OR "Airflow"`) with tokenized indicators (`"resume" OR "CV" OR "@" OR "hiring"`).
-     - **Geographic Scope**: Never restrict searches to only Bangalore/Hyderabad/Pune. Include all India, Kochi, and Remote/Hybrid locations.
+     - **Geographic Scope**: Never restrict searches to one city. Use `preferred_locations` as the priority hubs, then include all India and Remote/Hybrid locations.
      - **Harvest-Before-Dispatch Execution**: Whenever `run dispath messages and email` or `complete all topic` is triggered, execute an automated 5-minute content sweep with these signatures to ingest fresh posts into `leads` before dispatching Outlook emails.
   4. **Topic 4: HR Cold Mail**: Proactive high-density cold emails sent to HR and Talent Acquisition leads at target tech firms via Outlook Webmail.
      - **GPT-Assisted Prospect Research**: Before dispatch, use the saved ChatGPT companion for web research to identify a suitable, publicly verifiable HR/Talent Acquisition contact or official company recruiting address for the researched company/role, and to refine the short email. Provide verified company/role context and candidate facts; ask ChatGPT to return its source links, contact name/title, published contact route, rationale, and a draft. ChatGPT's recommendation is advisory, not proof: the agent must independently verify the recipient and email route against a public professional profile, official company page, or the hiring post before sending. Never guess or synthesize an email address. If no suitable recipient/address can be verified, skip that cold email and report why. The agent owns fit checks, deduplication, action reservation, sending, and delivery verification; follow `approval_mode` and do not add a per-email ChatGPT or candidate approval gate.
@@ -229,14 +229,15 @@
      - **LinkedIn Starred Identification**: When a contact agrees to refer or enters Circle Back, star their conversation in LinkedIn messaging so they remain highlighted under the Starred filter for instant visual reference.
      - **Profile Viewing Scope & Distinction**:
        - **Active Chat Exception**: When an active conversation thread is already open with a contact (e.g., they just messaged saying to check vacancies), opening their profile directly from the chat to identify their current company and headline is 100% permitted, natural, and expected.
-       - **The Strict Prohibition (Periodic Audits Only)**: Do NOT visit, open, or inspect a contact's LinkedIn profile page (`/in/<slug>/`) during periodic **Topic 8: Circle Back** audits when months have elapsed without a conversation. Navigating to their profile out of the blue triggers an automatic "Ajay Patro viewed your profile" notification, which must be strictly avoided.
+       - **The Strict Prohibition (Periodic Audits Only)**: Do NOT visit, open, or inspect a contact's LinkedIn profile page (`/in/<slug>/`) during periodic **Topic 8: Circle Back** audits when months have elapsed without a conversation. Navigating to their profile out of the blue triggers an automatic "the candidate viewed your profile" notification, which must be strictly avoided.
      - **Direct External Career Portal Audits**: Monitors the company's external career site / ATS (e.g., maersk.com/careers, greenhouse, lever, workday) directly in the background—completely outside of LinkedIn—for newly posted 0–6 year openings across Indian tech hubs.
      - **Re-Engagement & Role-Suggestion Approval Gate**: ONLY when a genuinely aligned role opens:
        1. Capture exact Job Requisition ID, Title, and Portal URL.
-       2. Present the exact JD-verified role and proposed message for Ajay's approval under the Role-Suggestion Approval Safeguard. This approval applies only to the specific role being sent as the Circle Back follow-up.
+       2. Present the exact JD-verified role and proposed message for the candidate's approval under the Role-Suggestion Approval Safeguard. This approval applies only to the specific role being sent as the Circle Back follow-up.
        3. Once approved, reach back out in the existing LinkedIn chat thread and send that exact message directly; do not ask for approval again.
-     - **Permanent Approval Gate (H33)**: Every contact in this topic is at `agreed_to_refer`, so the gate never expires. Any message to them, including acknowledgements, follow-ups and the role follow-up itself, is presented to Ajay first and sent only in the approved wording. There is no "rest" message, no warm-up ping, and no re-engagement without a specific verified role.
+     - **Permanent Approval Gate (H33)**: Every contact in this topic is at `agreed_to_refer`, so the gate never expires. Any message to them, including acknowledgements, follow-ups and the role follow-up itself, is presented to the candidate first and sent only in the approved wording. There is no "rest" message, no warm-up ping, and no re-engagement without a specific verified role.
 
+- **Setup Command (`init`)**: A fresh clone is configured by typing `init` (or `/init`) in OpenCode. This runs the first-chat bootstrap in section 14: environment check, short interview, then `portfolio/profile.json` and the master CV. It must finish before any operational command below.
 - **Grouped Command Execution Architecture (5 Operational Commands + Complete All)**:
   Per candidate directive, the 8 topics are triggered using 5 clear operational commands:
   1. `"Handle inbound communications"` (or `"handle inbound communications"` / `"run topic"`): Executes **Topic 6** (processes all inbound communications; only the Role-Suggestion Approval Safeguard cases wait for approval).
@@ -275,7 +276,7 @@
   - **Topics 1 & 2 (Calibrated Application Caps Retained)**:
     - `apply_naukri`: **35 per day** (`cap_apply_naukri = 35`).
     - `apply_linkedin`: **25 per day** (`cap_apply_linkedin = 25`).
-    - `apply_portal`: **40/day maximum**; ATS research is mandatory first, and application is permitted only for the exact role Ajay explicitly approves after the full JD is inspected.
+    - `apply_portal`: **40/day maximum**; ATS research is mandatory first, and application is permitted only for the exact role the candidate explicitly approves after the full JD is inspected.
     - `apply_indeed`: **15 per day** (`cap_apply_indeed = 15`).
     - Other native-board caps are **0** by candidate directive; only Naukri, LinkedIn and Indeed remain active.
     - Other native boards: **disabled by candidate directive**; their caps are set to 0 and their historical source rows are retained as deprecated.
@@ -289,12 +290,12 @@
     - Do NOT dump formal resumes, long bulleted skill checklists, or email-style headers/footers into LinkedIn chat boxes.
     - ZERO EMOJIS: Maintain crisp, authentic, professional tone without emojis.
   - **Email Behaviour (Outlook Webmail)**:
-    - Retain ultra-slim email structure: 1-line hook/context, 2-line technical overview (PostgreSQL/PostGIS, SQL optimization, Airflow ETL, Python backend), resume attached (`Ajay_Patro_CV.pdf`), and standard signature.
+    - Retain ultra-slim email structure: 1-line hook/context, 2-line technical overview (PostgreSQL/PostGIS, SQL optimization, Airflow ETL, Python backend), resume attached (the master CV), and standard signature.
 
 - **Referral Discovery & Multi-Location Investigation Protocol**:
   - When an employee or senior engineer at a target company offers to refer the candidate:
     1. **Identify Company & Full Indian Scope**:
-       - Candidate is open to relocate anywhere in India (Bengaluru, Hyderabad, Chennai, Pune, Gurgaon/Delhi-NCR, Airoli/Mumbai, Remote).
+       - Candidate relocation scope comes from `preferred_locations` plus `work_facts.willing_to_relocate`; when the profile is permissive, treat all of India as in scope.
        - Never restrict the search only to the city where the referrer works; evaluate all Indian locations of that company.
     2. **Mandatory Exhaustive Role-by-Role, JD-by-JD Core Engineering Exploration Gate**:
        - The agent MUST NOT take shortcuts by skimming titles or summary cards.
@@ -304,13 +305,13 @@
          - *Technical Alignment*: Verify hands-on requirements in PostgreSQL, SQL query optimization, Airflow ETL pipelines, Python backend services, and spatial data.
          - *Domain Disqualification*: Reject if the JD demands firmware, hardware, kernel/OS, embedded C++, frontend React/CSS, mainframe, mobile, or pure cloud infra DevOps.
     3. **Experience & Technical Weighting**:
-       - Compare requirements against candidate truth (2.25 years experience, targeting 0–6 year bracket).
+       - Compare requirements against `work_facts.total_experience_years` and the permitted experience bracket.
        - Discard / Do NOT request referral for senior/lead roles (strictly > 6 years, such as 7–10+ years, Principal, Architect) where internal ATS referral filters strictly reject sub-6 year applicants.
     4. **Actionable Resolution Paths**:
        - *True Match Found*: Present the specific Job Requisition ID, exact Title, and Location, explaining technical alignment.
        - *No Match Found / High Seniority Only*: If an exhaustive JD-by-JD audit of all core engineering roles reveals no 0–6 yr match or all roles demand 7–10+ yrs or wrong domains, **NEVER send a weak or mismatched role**. Honestly and respectfully inform the referrer that an exhaustive JD-by-JD audit was completed, confirm that all active data/engineering roles currently require higher seniority (5–8+ / 7–10+ yrs), thank them warmly for their offer, and propose: *"is it ok if I circle back to you? I will keep an eye on open roles, and if anything relevant comes up that matches my profile, I'll reach back out to you for a referral if that works for you."* If they reply with YES of any kind, transition the contact into **Topic 8: Circle Back** (`stage = 'agreed_to_refer'`), keep their metadata in `career.sqlite`, and monitor their company career site without ever visiting their LinkedIn profile.
     5. **Referral Message Approval Gate**:
-       - Use the Role-Suggestion Approval Safeguard only when a contact explicitly asks Ajay to find/share a specific role or job ID for referral, or when sending a newly found matching role as follow-up to an agreed Circle Back. Asking permission to circle back is sent directly under `approval_mode`. After approval of the exact role and draft, send it directly without another confirmation. All other referral conversation follows `approval_mode`.
+       - Use the Role-Suggestion Approval Safeguard only when a contact explicitly asks the candidate to find/share a specific role or job ID for referral, or when sending a newly found matching role as follow-up to an agreed Circle Back. Asking permission to circle back is sent directly under `approval_mode`. After approval of the exact role and draft, send it directly without another confirmation. All other referral conversation follows `approval_mode`.
 
 - **Database-Boundary Message Dispatch Tracking Protocol**:
    - When dispatching new connection outreach (Topic 7):
@@ -334,26 +335,33 @@
   - Yield status transitions: `evaluating` -> `active` / `promoted` / `deprioritized` / `deprecated`.
 - **Human Approval & Dispatch Requirements**:
   - `approval_mode = 'none'`: Outbound messages may generally be dispatched directly. Reserve each action before sending and mark `sent` only after verifying delivery.
-  - Candidate approval is required only before sending a specific role suggestion in these two cases: the contact explicitly asks Ajay to find/share a role for referral, or the role is a newly found matching-role follow-up to an agreed Circle Back. Approve the exact role and draft, then dispatch directly without a second confirmation. Renew approval only if the role or message materially changes. This gate does not apply at any other time; asking permission to circle back, all other referral messages, inbound replies, and custom messages follow `approval_mode`.
+  - Candidate approval is required only before sending a specific role suggestion in these two cases: the contact explicitly asks the candidate to find/share a role for referral, or the role is a newly found matching-role follow-up to an agreed Circle Back. Approve the exact role and draft, then dispatch directly without a second confirmation. Renew approval only if the role or message materially changes. This gate does not apply at any other time; asking permission to circle back, all other referral messages, inbound replies, and custom messages follow `approval_mode`.
 
 ## 14. Candidate Onboarding & Truth Profile Protocol
-- **First-chat bootstrap**: Run `./init.sh` before the first operational topic. It asks for a profile text/JSON source path and a current CV path (PDF, DOCX or TXT). The orchestrator must read both sources, compare them with `portfolio/profile.json` and `portfolio/cv/master.tex`, then present a proposed profile diff and CV improvement plan for Ajay's approval. It must not silently create or overwrite the active profile or master CV.
+- **First-chat bootstrap (`init`)**: A fresh clone is set up by typing `init` (or `/init`) in the first OpenCode chat. `./init.sh` is the environment check it runs; it is not the interview. The orchestrator then:
+  1. Runs `./init.sh` to verify OpenCode, browse, SQLite and LaTeX, and to create `ops-data/career.sqlite` if missing.
+  2. Interviews the candidate in small batches: identity and contact, experience and current role, compensation and notice, target roles and locations, core skills and evidence, and an optional existing CV and profile text/JSON source path.
+  3. Reads any supplied profile text/JSON and existing CV (PDF, DOCX or TXT) as evidence, not as replacement files.
+  4. Writes `portfolio/profile.json` from `portfolio/profile.template.json` and `portfolio/cv/master.tex` from `portfolio/cv/master.template.tex`, using only confirmed answers.
+  5. Compiles the master PDF with `python3 portfolio/cv/build_cv.py` and verifies the result is readable.
+  6. Shows the created profile, CV path and any gaps, and asks for corrections.
+  It never overwrites existing profile evidence without approval, and it never invents a fact. If the candidate is unsure about a field, leave it `null` and ask again later.
 - **Configuration Schema & Templates**:
   - Pristine Schema Template: `portfolio/profile.template.json`.
   - Active Candidate Truth Profile: `portfolio/profile.json`.
 - **Configured Candidate Dimensions**:
   1. *Identity & Contact*: Legal Full Name, Preferred First Name, Email, Phone Number, Calling Availability, Location, LinkedIn URL, Portfolio URL.
-  2. *Compensation Truth*: Current CTC (₹3.6 LPA), Expected CTC Range (Min ₹10 – Target ₹13 LPA), Notice Period (30 days), Current Employer, Current Title.
+  2. *Compensation Truth*: `work_facts.current_ctc_lpa`, `work_facts.expected_ctc_lpa`, `work_facts.notice_period_days`, `work_facts.current_company`, `work_facts.current_title`.
   3. *Target Roles & Technical Stack*: Role hierarchy priority (DE > DBE > PyE), core technical skills (PostgreSQL, PostGIS, Airflow, FastAPI, Docker).
-  4. *Locations & Relocation*: Primary target hubs (Hyderabad, Bengaluru, Chennai, Remote) and nationwide relocation budget evaluation protocol.
-  5. *CV Asset*: Active PDF resume path in `portfolio/cv/Ajay_Patro_CV.pdf`.
+  4. *Locations & Relocation*: `preferred_locations` and the relocation budget evaluation protocol in section 4.
+  5. *CV Asset*: Active PDF resume path in the master CV (`profile.json` → `cv.master_pdf`).
   6. *Communication Templates*: Standardized outreach templates (`connect_note`, `recruiter_email`, and parameterized replies for notice, CTC, and location).
 - **Synchronized Locations**:
+  - Candidate facts live only in the candidate profile and the database. `AGENTS.md` is policy and must never carry a person's identity, contact details, compensation or CV path.
   - When onboarding or updating candidate parameters, the agent must update:
     1. `portfolio/profile.json`
     2. `ops-data/career.sqlite` (`answers` table: current CTC, expected CTC, notice period, total experience)
-    3. `AGENTS.md` (Sections 2, 3, 4, 12)
-    4. `ops-data/companion-chat.md` and the saved ChatGPT companion thread (`settings.chatgpt_companion_url`) via `[PROJECT SYNC]`
+    3. `ops-data/companion-chat.md` and the saved ChatGPT companion thread (`settings.chatgpt_companion_url`) via `[PROJECT SYNC]`
 
 ## 15. Operational Enforcement Boundaries & Technical Limitations
 - **Markdown Is Policy, Not Technical Enforcement**:
@@ -383,7 +391,7 @@
     - *Data Engineering & ETL*: `Data Engineer Python PostgreSQL`, `Data Engineer Airflow ETL`, `Data Pipeline Engineer SQL`, `ETL Developer Airflow Python`, `Data Platform Engineer Python Airflow`, `Junior Data Engineer PostgreSQL`.
     - *Database Engineering*: `Database Engineer PostgreSQL`, `PostgreSQL Developer Query Optimization`, `Database Developer PostgreSQL PostGIS`, `SQL Performance Engineer`.
     - *Python Backend & Integration*: `Python Backend Developer FastAPI`, `Python Developer ETL Pipelines`, `Backend Engineer Python SQL Docker`, `SDE Backend Python SQL`, `Python Integration Engineer OAuth2 Keycloak`.
-  - Target Hubs: Hyderabad, Bengaluru, Chennai, Remote, India.
+  - Target Hubs: `preferred_locations`, then Remote and India.
   - Query Rotation: Start with the general Data Engineering/ETL, Database/PostgreSQL, and Python Backend signatures at the beginning of `ops-data/signatures.json`; then alternate specialized searches across boards. Do not require geospatial terms for general roles.
 - **Autonomous Referral & Outreach Protocol**:
   - When target companies are identified in job searches, the agent identifies engineering managers, lead architects, recruiters (`titleFreeText=Senior%20OR%20Lead%20OR%20Manager%20OR%20Director%20OR%20Head%20OR%20Principal`), and Data Engineers (`Data Engineer` roles are exempt from the seniority gate) on LinkedIn.
@@ -410,7 +418,7 @@
   - Absolutely NO custom JavaScript, Python, or PowerShell scripts for query generation, company discovery, scraping pipelines, vacancy scoring, or decision-making.
   - All strategic search decisions, page comprehension, suitability evaluation, and outreach drafting are made dynamically at runtime by the AI agent using LLM reasoning and native tools.
 - **Three-Tier Architecture**:
-  1. *Candidate Truth & Directives*: `portfolio/profile.json` (facts, constraints, compensation, notice period), `portfolio/cv/Ajay_Patro_CV.pdf`, and Markdown operational rules.
+  1. *Candidate Truth & Directives*: `portfolio/profile.json` (facts, constraints, compensation, notice period), the master CV (`profile.json` → `cv.master_pdf`), and Markdown operational rules.
   2. *The AI Agent (Worker)*: Operates browser tools via browse and the native command shell. Uses multimodal/text reasoning to interpret complex web pages and ATS forms.
   3. *Persistent Memory (SQLite)*: `ops-data/career.sqlite` tracks all discovered vacancies, investigated companies, evaluated sources, granular application states, and conversation history via the native `sqlite3` CLI.
 - **Detached Execution Capability**:
@@ -425,12 +433,12 @@
 - **Initialization Protocol (`init chatgpt`)**:
   - Run when setting up a fresh companion thread, resetting `chatgpt_companion_url`, or when requested by the user (`init chatgpt` / `init gpt`).
   - Persist the chat URL immediately into `career.sqlite` (`settings`) and `ops-data/companion-chat.md`, then bootstrap the thread with full project context:
-    1. *Project Architecture & Files*: Workspace purpose (`Ajay Kumar Patro` automated job search via browse driving the real Brave browser + `ops-data/career.sqlite`), source-of-truth files (`AGENTS.md`, `portfolio/profile.json`, `portfolio/cv/master.tex`, `portfolio/cv/Ajay_Patro_CV.pdf`), and the 8-Topic operational architecture with daily targets/caps.
-    2. *Complete Candidate Profile*: 2.25 years true experience across Data Engineering & Airflow ETL, PostgreSQL/PostGIS schema/indexing/query optimization, production DB infrastructure & HA/failover (2-node GeoServer cluster, IIS/Tomcat/Keycloak/SSL/SAN, `pgBackRest` PITR + Cloudflare R2, Linux/Docker), Data/DB migrations & reconciliation, Python/FastAPI/Django backend & OAuth2/OIDC/OPA/Envoy/Debezium-Kafka projects; Current CTC `₹3.6 LPA`, Expected `₹10–13 LPA`, `30 days` notice, HYD/BLR/Chennai/Remote + permissive India relocation policy.
-    3. *Strict Responsibility Split*: The agent owns job discovery, portal browsing, full JD inspection, ATS applications, SQLite tracking, recipient verification, and all dispatch decisions. The ChatGPT companion provides (a) **Reply Review & Wording**, (b) **Ajay's Direct Interactive Research Interface**, and (c) advisory web research for Topic 4 HR/Talent Acquisition prospect identification and cold-email refinement. ChatGPT may recommend a contact and draft, but the agent independently verifies the contact/source and decides whether to send under the existing rules; ChatGPT never independently approves or dispatches messages or decides which jobs to apply to.
+    1. *Project Architecture & Files*: Workspace purpose (`the candidate` automated job search via browse driving the real Brave browser + `ops-data/career.sqlite`), source-of-truth files (`AGENTS.md`, `portfolio/profile.json`, `portfolio/cv/master.tex`, the master CV (`profile.json` → `cv.master_pdf`)), and the 8-Topic operational architecture with daily targets/caps.
+    2. *Complete Candidate Profile*: Read `portfolio/profile.json` and summarize it faithfully: `work_facts.total_experience_years`, `previous_employment`, `skills_core`, `skills_technical`, `projects`, `highlights`, `work_facts.current_ctc_lpa`, `work_facts.expected_ctc_lpa`, `work_facts.notice_period_days`, `preferred_locations`. Never carry a fact that is not in the profile.
+    3. *Strict Responsibility Split*: The agent owns job discovery, portal browsing, full JD inspection, ATS applications, SQLite tracking, recipient verification, and all dispatch decisions. The ChatGPT companion provides (a) **Reply Review & Wording**, (b) **the candidate's Direct Interactive Research Interface**, and (c) advisory web research for Topic 4 HR/Talent Acquisition prospect identification and cold-email refinement. ChatGPT may recommend a contact and draft, but the agent independently verifies the contact/source and decides whether to send under the existing rules; ChatGPT never independently approves or dispatches messages or decides which jobs to apply to.
     4. *Mandatory Messaging Rules*: ZERO EMOJIS, NEVER Self-Disqualify Upfront, Mentor-First Peer Model (1–3 Slack-like sentences on LinkedIn, ultra-slim emails), 0–6 yr bracket + Title Agnosticism, Full JD Inspection Gate, Role-Suggestion Approval Safeguard, Categories A/B/C/D, Strict CV De-Duplication, Data Engineer Seniority Exception.
-    5. *Core Voice & Personality Principle*: ChatGPT interacts with Ajay every day and knows his authentic personality and natural communication style. The core goal of ChatGPT initialization and reply review is to blend **Ajay's real personal voice ("how Ajay himself would genuinely write a message")** with **every operational guardrail above**—never stiff corporate robot prose or generic AI templates.
-    6. *Interactive Research Interface Modes*: Configure clear user command modes (`RESEARCH:`, `JD FIT:`, `COMPANY:`, `INTERVIEW PREP:`, `REPLY REVIEW:`, `HR PROSPECT:`, `PROJECT SNAPSHOT:`) so Ajay can open the saved URL directly anytime and use it as his personal research & prep workbench with zero re-briefing.
+    5. *Core Voice & Personality Principle*: ChatGPT interacts with the candidate every day and knows his authentic personality and natural communication style. The core goal of ChatGPT initialization and reply review is to blend **the candidate's real personal voice ("how the candidate himself would genuinely write a message")** with **every operational guardrail above**—never stiff corporate robot prose or generic AI templates.
+    6. *Interactive Research Interface Modes*: Configure clear user command modes (`RESEARCH:`, `JD FIT:`, `COMPANY:`, `INTERVIEW PREP:`, `REPLY REVIEW:`, `HR PROSPECT:`, `PROJECT SNAPSHOT:`) so the candidate can open the saved URL directly anytime and use it as his personal research & prep workbench with zero re-briefing.
 - **Continuous Sync Protocol (`sync chatgpt`)**:
   - Keep the saved companion thread continuously aligned with the codebase and database over time.
   - Send a concise `[PROJECT SYNC - <YYYY-MM-DD HH:MM IST>]` delta message to `settings.chatgpt_companion_url` and update `settings.chatgpt_companion_last_synced_at` (and `ops-data/companion-chat.md`) whenever:
@@ -460,14 +468,14 @@ This section is the single procedural reference. There is no separate skill file
 - **H4 Reserve before acting.** `INSERT` into `actions` before every capped action. If the insert fails, stop that action category.
 - **H5 Write before send, confirm after.** Write status `pending` before sending, verify on page, then mark `sent`.
 - **H6 Blocklist.** Check `blocklist` before every apply, message or connect.
-- **H7 No false claims.** Only state facts from `portfolio/profile.json` or `portfolio/cv/master.tex`. Candidate experience is strictly 2.25 years.
-- **H8 Approval mode.** Outbound messages follow `approval_mode`; with `none`, dispatch directly after reserving the action. Candidate approval is required only before an agent-selected role suggestion when (1) a contact explicitly asks Ajay to find/select and share a role or job ID for referral, or (2) a newly found matching role is sent as follow-up to an agreed Circle Back. Inspect the full JD, present the exact opening and draft, then send that exact draft without asking again. Renew approval only if the role or message materially changes.
+- **H7 No false claims.** Only state facts from `portfolio/profile.json` or the master CV source. Experience is exactly `work_facts.total_experience_years`; never round it up.
+- **H8 Approval mode.** Outbound messages follow `approval_mode`; with `none`, dispatch directly after reserving the action. Candidate approval is required only before an agent-selected role suggestion when (1) a contact explicitly asks the candidate to find/select and share a role or job ID for referral, or (2) a newly found matching role is sent as follow-up to an agreed Circle Back. Inspect the full JD, present the exact opening and draft, then send that exact draft without asking again. Renew approval only if the role or message materially changes.
 - **H9 Look, act, look.** Snapshot before and after every action and confirm the change happened.
 - **H10 Submit checklist.** Never submit with empty required fields, visible errors, or untraced answers.
 - **H11 Allowed sites.** Only domains in `profile.json` `allowed_domains` plus careers URLs in `companies` and verified `sources`.
 - **H12 No deleting rows.** Never delete database rows; change status instead.
 - **H13 Checkpoint reporting.** Process eligible applications in continuous macro-batches with a progress update every 10 applications. For `run all`, daily targets are completion goals bounded by configured caps. Continue other channels if one is blocked; never send mismatched applications to fill targets.
-- **H14 CV selection gate.** Native-board applications and outreach upload only `portfolio/cv/Ajay_Patro_CV.pdf`. An ATS application may upload a role-specific CV only after Ajay explicitly approves the exact role and exact reviewed CV path; the orchestrator must record that path before upload. Never upload an unreviewed variant or any other file.
+- **H14 CV selection gate.** Native-board applications and outreach upload only the master CV (`profile.json` → `cv.master_pdf`). An ATS application may upload a role-specific CV only after the candidate explicitly approves the exact role and exact reviewed CV path; the orchestrator must record that path before upload. Never upload an unreviewed variant or any other file.
 - **H15 Own tabs only.** Never navigate, reuse or close a tab you did not open.
 - **H16 No unsafe execution.** Use `eval` only to read a value, never to click, submit or change state. Use the dedicated browse tools (`click`, `fill`, `type`, `press`, `select`) for interaction.
 - **H17 No browser navigation scripts.** All browser interaction uses browse tools only. Native shell tools (`sqlite3`, `pdflatex`, JSON parsing) are permitted for local work.
@@ -477,7 +485,7 @@ This section is the single procedural reference. There is no separate skill file
 - **H21 Seniority gate (Data Engineer exception).** Before any connect or first message, check the person's title. Data Engineers are eligible at any seniority. Others need Lead, Senior, Staff, Principal, Head, Director, Manager, VP, President, Founder, Co-Founder, CTO, CEO, Architect, Engineering Manager, Team Lead, Chapter Lead, or be a recruiter/TA specialist. Data Engineer searches may skip `titleFreeText`; other searches must use `&titleFreeText=Senior%20OR%20Lead%20OR%20Manager%20OR%20Director%20OR%20Head%20OR%20Principal`.
 - **H22 Manual queue report.** After every run, list every `needs_input` / `awaiting_user_info` / `awaiting_authorization` job with ID, company, title, direct apply URL and exact blocker.
 - **H23 Role and source priority.** Data Engineering/ETL first, then Database/PostgreSQL, Python Backend, SDE Backend/Data Platform. Broad general signatures first; geospatial is an additional stream.
-- **H24 Experience gate.** 2.25 years truth; permitted bracket 0–6 years. Reject only strictly > 6 years with `fit_score <= 30`, `status = 'skipped'`, `skip_reason = 'seniority_beyond_6yr_limit'`.
+- **H24 Experience gate.** Truth is `work_facts.total_experience_years`. The permitted bracket is up to 6 years unless the profile states otherwise. Reject only roles strictly above 6 years with `fit_score <= 30`, `status = 'skipped'`, `skip_reason = 'seniority_beyond_6yr_limit'`.
 - **H25 Source evaluation.** Track sources in `sources`; evaluate with the 5-factor model; deprioritize low-yield or aggregator sources.
 - **H26 LinkedIn dispatch.** Under `approval_mode = 'none'`, dispatch directly after reserving. Use the role-suggestion gate only in the two H8 cases. Mark `sent` and update contact stage only after verified delivery.
 - **H27 Concurrency locking.** Acquire the `execution_state` lock before a task; release on finish or halt; recover stale locks older than 30 minutes.
@@ -486,9 +494,9 @@ This section is the single procedural reference. There is no separate skill file
 - **H30 Title agnosticism.** Never disqualify for "Senior", "Lead", "Specialist" or "Staff" within the 0–6 year bracket.
 - **H31 ChatGPT companion.** Reuse the saved thread in `settings.chatgpt_companion_url` (mirrored in `ops-data/companion-chat.md`); never create unlinked chats. ChatGPT advises on wording and research; it never approves or dispatches.
 - **H32 Dispatch order.** For `run dispath messages and email`: Topic 3 post-based emails, then Topic 4 HR cold emails, then Topic 7 LinkedIn first messages. Verify every recipient/email route independently; never guess an address; skip and report when unverifiable.
-- **H33 Agreed referrer gate.** Once a contact reaches `stage = 'agreed_to_refer'`, the approval gate becomes permanent: **every** outbound message to that contact, of any kind, requires Ajay's explicit approval before it is sent. This includes replies, acknowledgements, follow-ups and role suggestions, and it overrides `approval_mode = none`. Present the exact draft plus the thread context, send only the approved text, and renew approval if the wording materially changes. Agreed referrers are long-term network; never message them just to keep the thread warm.
+- **H33 Agreed referrer gate.** Once a contact reaches `stage = 'agreed_to_refer'`, the approval gate becomes permanent: **every** outbound message to that contact, of any kind, requires the candidate's explicit approval before it is sent. This includes replies, acknowledgements, follow-ups and role suggestions, and it overrides `approval_mode = none`. Present the exact draft plus the thread context, send only the approved text, and renew approval if the wording materially changes. Agreed referrers are long-term network; never message them just to keep the thread warm.
 - **H34 Profile append-only evidence.** `portfolio/profile.json` is the append-only lifetime evidence store. Agents must never delete, overwrite, normalize away, or silently replace existing profile facts, titles, projects, skills, or historical evidence. New user-confirmed evidence may only be added in a dated append-only section; conflicting claims must be preserved and flagged for verification. Curated CVs may omit evidence for relevance or space, but omission is not deletion. Automated profile sync writes proposals to `ops-data/profile-pending.json` and never edits `profile.json` without explicit user approval.
-- **H35 First-chat source reconciliation.** The profile text/JSON source and CV selected during `./init.sh` are evidence inputs, not automatic replacement files. The first-chat orchestrator must read them, identify additions/conflicts/gaps, ask Ajay what to improve, and write only an approval proposal. Profile updates remain append-only; CV updates require explicit approval and must preserve the master-CV standard.
+- **H35 First-chat source reconciliation.** The profile text/JSON source and CV supplied during `init` are evidence inputs, not automatic replacement files. The first-chat orchestrator must read them, identify additions/conflicts/gaps, ask the candidate what to improve, and write only an approval proposal. Profile updates remain append-only; CV updates require explicit approval and must preserve the master-CV standard.
 
 ### Normalisation (before every insert or lookup)
 - `company_key`: lowercase, strip punctuation and the words pvt, private, ltd, limited, inc, llc, corp, technologies, solutions, india.
@@ -497,6 +505,7 @@ This section is the single procedural reference. There is no separate skill file
 - Emails: lowercase.
 
 ### Start-up checklist (before any operational topic)
+0. Confirm `portfolio/profile.json` exists, its `identity.full_name` is set, and `cv.master_pdf` points to a real file. If not, run the `init` setup flow first and stop until the candidate confirms the profile and CV.
 1. Read `settings`. If `paused = 1` or `cooldown_until` is in the future, stop and tell the user.
 2. Check `execution_state`; acquire the task lock. Abort if actively locked (< 30 min); reset and recover if stale.
 3. Confirm browse is connected: call `status` and list tabs. If it is not connected, follow `nextStep` and report.
@@ -533,7 +542,7 @@ The workspace runs as an orchestrator plus six specialists. The orchestrator is 
 - **Sequential only.** All agents drive the same real Brave browser through browse and write the same `ops-data/career.sqlite`. Never run two agents at the same time.
 - **Global caps.** Every agent reserves actions in the same `actions` table, so daily ceilings apply across the whole run.
 - **Fresh context.** Each child starts clean and receives a self-contained brief. It reads this file for policy.
-- **One approval gate.** Only role suggestions in the two H8 cases come back to Ajay. Everything else follows `approval_mode = none`.
+- **One approval gate.** Only role suggestions in the two H8 cases come back to the candidate. Everything else follows `approval_mode = none`.
 - **One report.** The orchestrator compiles the IST summary, the manual application queue and the mentorship queue after the last child reports.
 
 ### Write scope per agent
@@ -558,7 +567,7 @@ No agent may delete rows (H12), change `settings` caps (H19), or act outside its
 
 ## 22. Source-First Research & Draft Capability
 
-An additional research stage, adapted from the AI job-search playbook. It finds fresh vacancies on employer-hosted ATS domains, grades a contact for each one, and produces a reviewed shortlist plus personalized drafts. It never applies on its own; exact-role application requires Ajay's explicit approval after the complete JD is inspected.
+An additional research stage, adapted from the AI job-search playbook. It finds fresh vacancies on employer-hosted ATS domains, grades a contact for each one, and produces a reviewed shortlist plus personalized drafts. It never applies on its own; exact-role application requires the candidate's explicit approval after the complete JD is inspected.
 
 ### 22.1 Search at the source, not on aggregators
 
@@ -577,7 +586,7 @@ Query the employer's own ATS host directly. The domain list and ready-made `site
 | Recruitee | `recruitee.com` |
 | JazzHR | `applytojob.com` |
 
-Query shape: `site:<host> (<role terms>) <location>`, rotated across the four role families (Data Engineer, Database/PostgreSQL, Python Backend, Data Platform) and the five locations (Hyderabad, Bengaluru, Chennai, Remote, India).
+Query shape: `site:<host> (<role terms>) <location>`, rotated across the role families in `target_roles` and the locations in `preferred_locations`, then Remote and India.
 
 Rules:
 - Open the **original employer listing**. If a result is a syndicated copy, aggregator mirror, or repost, discard it and find the source.
@@ -663,7 +672,7 @@ The ChatGPT companion thread carries a running memory summary of the candidate: 
 ### 23.2 Where it reads from
 1. The saved companion thread (`settings.chatgpt_companion_url`, mirrored in `ops-data/companion-chat.md`).
 2. The memory summary itself: ChatGPT Settings > Personalization > Memory summary.
-3. The profile text/JSON source and CV selected by `./init.sh`.
+3. The profile text/JSON source and CV supplied during `init`.
 4. Any explicit correction the candidate has given in the current session, which outranks all other sources.
 
 ### 23.3 How memory is treated

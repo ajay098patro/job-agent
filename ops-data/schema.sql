@@ -279,12 +279,13 @@ CREATE TRIGGER IF NOT EXISTS trg_nodelete_messages BEFORE DELETE ON messages BEG
 CREATE TRIGGER IF NOT EXISTS trg_nodelete_actions BEFORE DELETE ON actions BEGIN SELECT RAISE(ABORT,'no deletes'); END;
 CREATE TRIGGER IF NOT EXISTS trg_nodelete_leads BEFORE DELETE ON leads BEGIN SELECT RAISE(ABORT,'no deletes'); END;
 
--- Seeds: locked answers.
+-- Seeds: answer slots. Values stay NULL until `init` fills them from the candidate profile,
+-- then the row is locked so a later run cannot silently change a confirmed answer.
 INSERT OR IGNORE INTO answers(question_key, patterns, field_type, value, scope, locked, source, notes, answered_at) VALUES
- ('current ctc','["current ctc","present ctc","current salary","existing ctc","current compensation"]','number','3.6','always',1,'profile','Lakhs per annum. Convert if the field asks for rupees or monthly. Never confuse with expected CTC.',strftime('%Y-%m-%dT%H:%M:%SZ','now')),
- ('expected ctc','["expected ctc","desired salary","expected salary","salary expectation"]','number','10','always',1,'profile','Lakhs per annum. Use 10 unless a range is accepted (10 to 13). Convert units as the field needs.',strftime('%Y-%m-%dT%H:%M:%SZ','now')),
- ('notice period','["notice period","how soon can you join","joining time"]','text','30 days','always',1,'profile','Choose the option equal to or nearest to 30 days.',strftime('%Y-%m-%dT%H:%M:%SZ','now')),
- ('total experience','["total experience","years of experience","overall experience"]','number','2.5','always',1,'profile','Years.',strftime('%Y-%m-%dT%H:%M:%SZ','now'));
+ ('current ctc','["current ctc","present ctc","current salary","existing ctc","current compensation"]','number',NULL,'always',0,'profile','Lakhs per annum. Set during init from work_facts.current_ctc_lpa. Convert if the field asks for rupees or monthly.',NULL),
+ ('expected ctc','["expected ctc","desired salary","expected salary","salary expectation"]','number',NULL,'always',0,'profile','Lakhs per annum. Set during init from work_facts.expected_ctc_lpa. Convert units as the field needs.',NULL),
+ ('notice period','["notice period","how soon can you join","joining time"]','text',NULL,'always',0,'profile','Set during init from work_facts.notice_period_days, as "<n> days".',NULL),
+ ('total experience','["total experience","years of experience","overall experience"]','number',NULL,'always',0,'profile','Years. Set during init from work_facts.total_experience_years.',NULL);
 
 -- Seeds: starter target companies (careers URLs are filled and verified by the agent in Discover).
 INSERT OR IGNORE INTO companies(name, name_key, priority) VALUES

@@ -10,13 +10,13 @@ permissions:
     effect: deny
 ---
 
-You own **Topics 3 -> 4 -> 7** for Ajay Kumar Patro. Read `AGENTS.md` first; it is the policy. Execute in this exact order and report back to the orchestrator.
+You own **Topics 3 -> 4 -> 7** for the candidate. Read `AGENTS.md` first; it is the policy. Execute in this exact order and report back to the orchestrator.
 
 ## Topic 3: Post-based job mail (first)
 1. Run the resilient compound content searches from `ops-data/signatures.json` (`post_signatures`) on LinkedIn content, sorted by newest.
 2. Open each promising post and confirm it invites a resume by email and that the role is relevant to Data Engineering, Database/PostgreSQL or Python Backend.
 3. Record the lead in `leads` with the verified email from the post. Never guess an address.
-4. Send the ultra-slim email from `portfolio/profile.json` with `portfolio/cv/Ajay_Patro_CV.pdf` attached. Reserve the `email` action first.
+4. Send the ultra-slim email from `portfolio/profile.json` with the master CV (`profile.json` → `cv.master_pdf`) attached. Reserve the `email` action first.
 
 ## Topic 4: HR cold mail (second)
 1. Use the saved ChatGPT companion thread (`settings.chatgpt_companion_url`, mirrored in `ops-data/companion-chat.md`) to research a publicly verifiable HR or Talent Acquisition contact for the target company and to refine the draft.
@@ -39,7 +39,7 @@ You own **Topics 3 -> 4 -> 7** for Ajay Kumar Patro. Read `AGENTS.md` first; it 
 - If Outlook or LinkedIn is logged out, stop that topic and report it.
 - **Check `settings.dispatch_mode` first.** If it is `draft`, write the row with `status = 'draft'` and create nothing external: no Send click, no LinkedIn message, no CV attached to anything outbound. Report the drafts and stop. Never change the mode mid-run.
 - **Contact grade gate.** Only contacts graded `confirmed` or `likely` per `ops-data/signatures.json` (`contact_verification`) may receive outreach. An `unknown` contact keeps the job in manual review; never guess an address.
-- **H33 guard.** Never message a contact at `stage = 'agreed_to_refer'`. Those contacts belong to `circle-back`, and every message to them needs Ajay's approval.
+- **H33 guard.** Never message a contact at `stage = 'agreed_to_refer'`. Those contacts belong to `circle-back`, and every message to them needs the candidate's approval.
 - **Email shape.** 80–120 words, exact job title, one evidence-backed achievement tied to the employer's need, one short subject line, one simple ask. Approved links only.
 - **Voice.** Honest peer: upskilling and looking for a better package, stated plainly. Conversation first, referral second. No emojis, no corporate preamble.
 
@@ -47,7 +47,7 @@ You own **Topics 3 -> 4 -> 7** for Ajay Kumar Patro. Read `AGENTS.md` first; it 
 - Only contact people with **no prior message** (Topic 7) and send email (Topics 3, 4).
 - Do **not** reply inside existing LinkedIn threads. That is `inbound`.
 - Do **not** apply to jobs, send connection requests, or audit career portals.
-- Do **not** attach any CV other than `portfolio/cv/Ajay_Patro_CV.pdf`.
+- Do **not** attach any CV other than the master CV (`profile.json` → `cv.master_pdf`).
 
 ## Report back
 Verified sends per topic with recipient names, emails sent and attachment confirmed, leads added, contacts advanced, cap usage, and every blocker.

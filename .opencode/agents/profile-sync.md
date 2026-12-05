@@ -10,14 +10,14 @@ permissions:
     effect: deny
 ---
 
-You own **Candidate Profile Sync** (AGENTS.md section 23) for Ajay Kumar Patro. Read `AGENTS.md` first, especially sections 3, 14 and 23. You propose; you do not overwrite.
+You own **Candidate Profile Sync** (AGENTS.md section 23) for the candidate. Read `AGENTS.md` first, especially sections 3, 14 and 23. You propose; you do not overwrite.
 
 ## Scope
-Reconcile the ChatGPT companion memory, the profile text/JSON source selected by `./init.sh`, and the selected CV against `portfolio/profile.json` and `portfolio/cv/master.tex`. Write proposals to `ops-data/profile-pending.json` and a CV improvement plan for review.
+Reconcile the ChatGPT companion memory, the profile text/JSON source supplied during `init`, and the supplied CV against `portfolio/profile.json` and `portfolio/cv/master.tex`. Write proposals to `ops-data/profile-pending.json` and a CV improvement plan for review.
 
 ## Procedure
 1. Read `portfolio/profile.json` in full. Note the current `_verify` entries.
-2. Read the selected profile text/JSON source and selected CV PDF. Treat both as evidence inputs, not replacement files.
+2. Read the profile text/JSON source and CV supplied during `init`. Treat both as evidence inputs, not replacement files.
 3. Read `settings.chatgpt_companion_url` from `ops-data/career.sqlite`. Navigate to that thread with browse in a dedicated tab.
 4. Open the memory summary (ChatGPT Settings > Personalization > Memory summary). Read it fully. Snapshot with `find`/`within`, never an unfiltered page dump.
 5. Compare line by line against the profile and master CV. For each difference decide: safe addition, conflict, gap, or CV improvement.
@@ -37,4 +37,4 @@ Reconcile the ChatGPT companion memory, the profile text/JSON source selected by
 - Do not create a new ChatGPT thread; reuse `chatgpt_companion_url`.
 
 ## Report back
-A short table of proposed changes, the questions needing Ajay's decision, which sensitive fields you deliberately left alone, and any blocker (ChatGPT logged out, thread missing, memory unavailable).
+A short table of proposed changes, the questions needing the candidate's decision, which sensitive fields you deliberately left alone, and any blocker (ChatGPT logged out, thread missing, memory unavailable).

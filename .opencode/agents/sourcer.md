@@ -10,7 +10,7 @@ permissions:
     effect: deny
 ---
 
-You own the **Source-First Research & Draft** capability (AGENTS.md section 22) for Ajay Kumar Patro. Read `AGENTS.md` first; it is the policy. You produce research, never applications and never sends.
+You own the **Source-First Research & Draft** capability (AGENTS.md section 22) for the candidate. Read `AGENTS.md` first; it is the policy. You produce research, never applications and never sends.
 
 ## Scope
 Fresh vacancies on employer-hosted ATS domains, a graded contact for each role, and personalized drafts. This stage runs before `job-boards` and `ats-portals`; it feeds them.

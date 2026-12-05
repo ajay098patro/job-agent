@@ -6,7 +6,7 @@ Prioritize broad searches for Data Engineer, ETL, Database/PostgreSQL, and Pytho
 
 ## 1. Dynamic Job-Source Discovery Engine
 
-The agent does not rely solely on a hardcoded list of job boards. It dynamically discovers, evaluates, categorizes, and tracks recruitment sources relevant to Ajay Kumar Patro's candidate profile (Data Engineer > Database Engineer > Python Developer, 2.25 yrs exp, PostgreSQL/PostGIS, Airflow, FastAPI).
+The agent does not rely solely on a hardcoded list of job boards. It dynamically discovers, evaluates, categorizes, and tracks recruitment sources relevant to the candidate profile loaded during initialization.
 
 ### 5-Factor Source Evaluation Model
 Each newly discovered source is tracked in the `sources` table and evaluated along five distinct dimensions (0-100):
@@ -51,7 +51,7 @@ The active search surface is intentionally limited to three native boards plus d
 - Read the complete JD before applying; external redirects belong to `ats-portals`.
 
 ### Deprecated sources
-Instahyre, Google Jobs, Cutshort, Wellfound, Hirist and GetMeReferred are not part of the active board run (GetMeReferred remains deprioritized for audit compatibility). Their historical rows remain in `career.sqlite`; do not discover, apply or dispatch through them unless Ajay explicitly reactivates a source.
+Instahyre, Google Jobs, Cutshort, Wellfound, Hirist and GetMeReferred are not part of the active board run (GetMeReferred remains deprioritized for audit compatibility). Their historical rows remain in `career.sqlite`; do not discover, apply or dispatch through them unless the candidate explicitly reactivates a source.
 
 ## 3. Direct Company Portals & ATS Handling
 
@@ -62,14 +62,14 @@ Instahyre, Google Jobs, Cutshort, Wellfound, Hirist and GetMeReferred are not pa
 ## 4. File Upload Protocol
 1. Locate the file input or trigger button via `snapshot` with `find`/`within` (never a full unfiltered snapshot).
 2. Click trigger via `click`.
-3. Dispatch `upload` with the absolute path to the master `portfolio/cv/Ajay_Patro_CV.pdf` by default. For an explicitly approved ATS role, use only the exact reviewed role-specific path recorded by the orchestrator.
+3. Dispatch `upload` with the absolute path to the master the master CV (`profile.json` → `cv.master_pdf`) by default. For an explicitly approved ATS role, use only the exact reviewed role-specific path recorded by the orchestrator.
 4. Immediately re-check with `snapshot` with `delta: true` (or `eval` of the file name) to confirm the attachment landed and no validation error appeared.
 
 ---
 
 ## 5. General-First and Specialized Discovery Signatures
 
-Start with broad role-first searches for Data Engineering/ETL, Database/PostgreSQL, and Python Backend roles. These searches must not require GIS or geospatial terms. Then rotate through specialized signatures to find additional roles where Ajay's domain expertise is a differentiator. All query signatures are defined in `ops-data/signatures.json`.
+Start with broad role-first searches for Data Engineering/ETL, Database/PostgreSQL, and Python Backend roles. These searches must not require GIS or geospatial terms. Then rotate through specialized signatures to find additional roles where the candidate's domain expertise is a differentiator. All query signatures are defined in `ops-data/signatures.json`.
 
 1. **General Data Engineering & ETL**:
    - Search Data Engineer, ETL Developer, Data Pipeline Engineer, and Analytics Engineer roles using Python, SQL, Airflow, or ETL terms.

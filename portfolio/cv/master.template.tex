@@ -1,0 +1,78 @@
+%-------------------------
+% Master CV template
+%------------------------
+% Fill every <<TOKEN>> from portfolio/profile.json, then compile with:
+%   python3 portfolio/cv/build_cv.py
+%
+% Rules:
+%   - Never add experience, skills, employers or dates that are not in the profile.
+%   - Keep the CV to one page. Drop the least relevant bullets, never a true fact.
+%   - Repeat the \job{...} block once per role, newest first.
+%   - Remove any section you have no evidence for.
+%------------------------
+\documentclass[letterpaper,10pt]{article}
+\usepackage[margin=0.38in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{latexsym}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\IfFileExists{fontawesome5.sty}{
+  \usepackage{fontawesome5}
+}{
+  \providecommand{\faPhone}{}
+  \providecommand{\faEnvelope}{}
+  \providecommand{\faLinkedin}{}
+  \providecommand{\faGithub}{}
+}
+\usepackage{lmodern}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{itemsep=0pt,topsep=1pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\newcommand{\job}[4]{\textbf{#1}\hfill #2\\\textit{#3}\hfill\textit{#4}\\[-5pt]}
+\begin{document}
+
+\begin{center}
+{\LARGE\textbf{<<FULL_NAME>>}}\\[2pt]
+\small
+\faPhone\ <<PHONE>> \;|\;
+\href{mailto:<<EMAIL>>}{<<EMAIL>>}
+% Include only the links that exist in the profile:
+\;|\; \href{<<LINKEDIN_URL>>}{LinkedIn}
+\;|\; \href{<<GITHUB_URL>>}{<<GITHUB_LABEL>>}\\[2pt]
+\textbf{<<HEADLINE_ROLES>> \;|\; <<HEADLINE_SKILLS>>}
+\end{center}
+
+\section*{Technical Skills}
+<<TECHNICAL_SKILLS_BLOCK>>
+
+\section*{Experience}
+% Repeat this block for each role in previous_employment, newest first.
+\job{<<JOB_TITLE>>}{<<JOB_DATES>>}{<<JOB_COMPANY>>}{<<JOB_LOCATION>>}
+\begin{itemize}
+<<JOB_BULLETS>>
+\end{itemize}
+
+\section*{Projects}
+% Repeat this block for each relevant project in projects.
+\textbf{<<PROJECT_NAME>>}
+\begin{itemize}
+<<PROJECT_BULLETS>>
+\end{itemize}
+
+\section*{Education}
+\textbf{<<EDUCATION_INSTITUTION>>} \hfill <<EDUCATION_DATES>>\\
+\textit{<<EDUCATION_DEGREE>>} \hfill <<EDUCATION_LOCATION>>
+
+\section*{Certifications}
+\begin{itemize}
+<<CERTIFICATION_BULLETS>>
+\end{itemize}
+
+\end{document}

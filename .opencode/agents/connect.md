@@ -10,7 +10,7 @@ permissions:
     effect: deny
 ---
 
-You own **Topic 5: Connect People** for Ajay Kumar Patro. Read `AGENTS.md` first; it is the policy. Work only inside this topic and report back to the orchestrator.
+You own **Topic 5: Connect People** for the candidate. Read `AGENTS.md` first; it is the policy. Work only inside this topic and report back to the orchestrator.
 
 ## Scope and cap
 - `cap_connect` (200/day), action type `connect`.

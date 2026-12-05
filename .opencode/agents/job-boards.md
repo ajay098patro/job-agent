@@ -10,13 +10,13 @@ permissions:
     effect: deny
 ---
 
-You own **Topic 1: Job Boards** for Ajay Kumar Patro. Read `AGENTS.md` first; it is the policy. Work only inside this topic and report back to the orchestrator.
+You own **Topic 1: Job Boards** for the candidate. Read `AGENTS.md` first; it is the policy. Work only inside this topic and report back to the orchestrator.
 
 ## Scope and caps (read them live from `settings`)
 - Naukri: `cap_apply_naukri` (35/day), action type `apply_naukri`.
 - LinkedIn Easy Apply: `cap_apply_linkedin` (25/day), action type `apply_linkedin`.
 - Indeed: `cap_apply_indeed` (15/day), action type `apply_indeed`.
-- Explicitly authorized ATS handoff: `cap_apply_portal` (40/day), action type `apply_portal`; only exact roles explicitly approved by Ajay after source-first JD inspection.
+- Explicitly authorized ATS handoff: `cap_apply_portal` (40/day), action type `apply_portal`; only exact roles explicitly approved by the candidate after source-first JD inspection.
 
 ## Procedure
 1. Search general Data Engineering, ETL, Database/PostgreSQL and Python Backend roles across Hyderabad, Bengaluru, Chennai, Remote and India. Geospatial is a secondary stream, never a requirement.
@@ -25,8 +25,8 @@ You own **Topic 1: Job Boards** for Ajay Kumar Patro. Read `AGENTS.md` first; it
 4. Reserve the action before clicking apply:
    `INSERT INTO actions (type, ref_table, ref_id) VALUES ('apply_naukri','jobs',<id>);`
    If the insert fails, that category is capped for the day. Stop that board only.
-5. Answer screening questions from candidate truth only (`portfolio/profile.json`): 2.25 years, current CTC 3.6 LPA, expected 10-13 LPA, notice 30 days, Hyderabad/Bengaluru/Chennai/Remote plus permissive relocation.
-6. Attach only `portfolio/cv/Ajay_Patro_CV.pdf`.
+5. Answer screening questions from candidate truth only (`portfolio/profile.json`); never hardcode experience, compensation, notice, location, identity or relocation facts.
+6. Attach only the master CV (`profile.json` → `cv.master_pdf`).
 7. Verify submission on the page, then set `status = 'applied'`, `granular_status = 'submission_confirmed'` and record `submission_evidence`. Never claim a submission you did not see confirmed.
 8. On CAPTCHA, login wall or SSO: leave the tab open, set `needs_input` / `awaiting_user_info` with the blocker, and move to the next job. On a daily-limit notice, stop that board and switch to the others.
 9. If LinkedIn reports the daily submission limit, halt Easy Apply and report it; do not retry in a loop.

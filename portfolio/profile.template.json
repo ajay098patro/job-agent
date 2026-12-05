@@ -1,28 +1,36 @@
 {
-  "_readme": "Candidate Truth Profile template. Copy to profile.json and configure candidate facts. null means unknown: ask, never guess.",
+  "_readme": "Candidate Truth Profile. Copy to profile.json and fill from confirmed answers. null means unknown: ask, never guess. This file is append-only: add new evidence, never delete or rewrite history.",
+  "_meta": {
+    "profile_version": 1,
+    "append_only": true,
+    "created_at": null,
+    "updated_at": null,
+    "notes": []
+  },
   "identity": {
-    "full_name": "Full Name",
-    "first_name": "First Name",
-    "email": "email@example.com",
-    "phone": "+91-0000000000",
-    "phone_availability": "After 1:00 PM IST",
-    "current_location": "India",
-    "linkedin_url": "",
-    "github_url": ""
+    "full_name": null,
+    "first_name": null,
+    "email": null,
+    "phone": null,
+    "phone_availability": null,
+    "current_location": null,
+    "linkedin_url": null,
+    "github_url": null,
+    "portfolio_url": null
   },
   "work_facts": {
-    "total_experience_years": 0,
-    "current_ctc_lpa": 0.0,
+    "total_experience_years": null,
+    "current_ctc_lpa": null,
     "expected_ctc_lpa": {
-      "min": 0.0,
-      "max": 0.0
+      "min": null,
+      "max": null
     },
-    "notice_period_days": 30,
-    "current_company": "",
-    "current_title": "",
-    "willing_to_relocate": true,
-    "work_authorization_india": true,
-    "work_authorization_outside_india": "Open to relocation with employer visa sponsorship"
+    "notice_period_days": null,
+    "current_company": null,
+    "current_title": null,
+    "willing_to_relocate": null,
+    "work_authorization_india": null,
+    "work_authorization_outside_india": null
   },
   "target_roles": [],
   "skills_core": [],
@@ -37,29 +45,30 @@
   "certifications": [],
   "projects": [],
   "highlights": [],
-  "preferred_locations": [
-    "India",
-    "Remote"
-  ],
+  "preferred_locations": [],
   "allowed_domains": [
     "linkedin.com",
     "naukri.com",
+    "indeed.com",
     "instahyre.com",
     "google.com",
     "myworkdayjobs.com",
     "greenhouse.io",
     "lever.co",
+    "ashbyhq.com",
     "smartrecruiters.com"
   ],
   "cv": {
     "master_tex": "portfolio/cv/master.tex",
-    "existing_pdf": "cv/resume.pdf",
-    "output_dir": "portfolio/cv/out",
-    "output_filename": "CV.pdf"
+    "master_pdf": null,
+    "output_dir": "portfolio/cv"
   },
   "personal_line_max_words": 25,
   "templates": {
-    "recruiter_email": "Dear Hiring Team,\n\nI am writing regarding open opportunities with your engineering team.\n\nQuick overview of my relevant experience:\n{core_skills_summary}\n\nI have attached my CV for your review. I would welcome the opportunity to connect and discuss how my background can contribute to your team.\n\nRegards\n{full_name}\n{phone}\n{email}"
+    "recruiter_email": "Dear Hiring Team,\n\nI am writing regarding open opportunities with your engineering team.\n\nQuick overview of my relevant experience:\n{core_skills_summary}\n\nI have attached my CV for your review. I would welcome the opportunity to connect and discuss how my background can contribute to your team.\n\nRegards\n{full_name}\n{phone}\n{email}",
+    "connect_note": "Hi {first_name}, I work in {primary_skill} and I am exploring {role_family} roles. Would value staying connected.",
+    "reply_notice": "{notice_period_days} days notice, and I can discuss an earlier release if the role needs it.",
+    "reply_ctc": "Current CTC is {current_ctc_lpa} LPA and I am targeting {expected_ctc_min}-{expected_ctc_max} LPA.",
+    "reply_location": "I am based in {current_location} and open to {preferred_locations}."
   }
 }
-

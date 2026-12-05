@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Environment check for the job-search workspace.
+# This script never edits your profile or CV. Profile setup is an interview:
+# run this once, then type `init` in OpenCode.
 set -u
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -37,32 +40,23 @@ else
     WARNINGS=$((WARNINGS + 1))
 fi
 
-# 4. Check LaTeX (optional; used for the master CV and reviewed ATS drafts)
+# 4. Check python3 (used for JSON handling and the CV builder)
+if command -v python3 >/dev/null 2>&1; then
+    echo "[OK] python3 detected: $(python3 --version 2>&1)"
+else
+    echo "[WARNING] python3 not found. The profile and CV builder need it."
+    WARNINGS=$((WARNINGS + 1))
+fi
+
+# 5. Check LaTeX (optional; used to build the master CV)
 if command -v pdflatex >/dev/null 2>&1; then
     echo "[OK] pdflatex detected: $(pdflatex --version | head -n 1)"
 else
-    echo "[INFO] pdflatex not found (optional; needed to rebuild the master CV or reviewed ATS drafts)."
+    echo "[INFO] pdflatex not found (optional; needed to build the master CV)."
 fi
 
-# 5. Ensure runtime directories exist
-mkdir -p "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio/cv" "$REPO_ROOT/portfolio/cv/pwc"
-
-# 6. Ask for candidate asset locations (paths only; Enter keeps the defaults)
-resolve_repo_path() {
-    case "$1" in
-        /*) printf '%s' "$1" ;;
-        *) printf '%s/%s' "$REPO_ROOT" "$1" ;;
-    esac
-}
-
-read -r -p "Profile text/JSON source path [portfolio/profile.json]: " PROFILE_SOURCE_INPUT
-PROFILE_SOURCE_INPUT="${PROFILE_SOURCE_INPUT:-portfolio/profile.json}"
-PROFILE_SOURCE_PATH="$(resolve_repo_path "$PROFILE_SOURCE_INPUT")"
-PROFILE_PATH="$REPO_ROOT/portfolio/profile.json"
-
-read -r -p "Current CV path (PDF/DOCX/TXT) [portfolio/cv/Ajay_Patro_CV.pdf]: " CV_INPUT
-CV_INPUT="${CV_INPUT:-portfolio/cv/Ajay_Patro_CV.pdf}"
-CV_PATH="$(resolve_repo_path "$CV_INPUT")"
+# 6. Ensure runtime directories exist
+mkdir -p "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio/cv"
 
 # 7. Check / Initialize SQLite Database
 DB_PATH="$REPO_ROOT/ops-data/career.sqlite"
@@ -82,63 +76,29 @@ else
     echo "[OK] SQLite database exists: ops-data/career.sqlite"
 fi
 
-# 8. Ensure the active append-only profile exists
-if [ ! -f "$PROFILE_PATH" ]; then
-    echo "[NOTICE] No candidate profile detected. Copying profile.template.json..."
-    mkdir -p "$(dirname "$PROFILE_PATH")"
-    cp "$REPO_ROOT/portfolio/profile.template.json" "$PROFILE_PATH"
-    echo "[INFO] Created $PROFILE_INPUT. Please edit with candidate truth details."
-fi
+# 8. Report candidate asset state without modifying anything
+PROFILE_PATH="$REPO_ROOT/portfolio/profile.json"
+if [ -f "$PROFILE_PATH" ] && command -v python3 >/dev/null 2>&1; then
+    ACTIVE_CANDIDATE="$(python3 -c "import json,sys; p=json.load(open(sys.argv[1], encoding='utf-8')); i=p.get('identity') or {}; print(i.get('full_name') or 'Incomplete profile')" "$PROFILE_PATH" 2>/dev/null || echo 'Unreadable profile')"
+    echo "[OK] Candidate profile present: $ACTIVE_CANDIDATE"
 
-if [ -r "$PROFILE_SOURCE_PATH" ]; then
-    echo "[OK] Profile source readable: $PROFILE_SOURCE_INPUT"
+    MASTER_PDF="$(python3 -c "import json,sys; p=json.load(open(sys.argv[1], encoding='utf-8')); c=p.get('cv') or {}; print(c.get('master_pdf') or c.get('existing_pdf') or '')" "$PROFILE_PATH" 2>/dev/null || echo '')"
+    if [ -n "$MASTER_PDF" ] && { [ -f "$REPO_ROOT/$MASTER_PDF" ] || [ -f "$REPO_ROOT/portfolio/$MASTER_PDF" ]; }; then
+        echo "[OK] Master CV present: $MASTER_PDF"
+    else
+        echo "[NOTICE] No master CV built yet. It is generated during init."
+    fi
 else
-    echo "[WARNING] Profile source not found or unreadable: $PROFILE_SOURCE_INPUT"
-    WARNINGS=$((WARNINGS + 1))
+    echo "[NOTICE] No candidate profile yet. Type \`init\` in OpenCode to set one up."
 fi
 
-# Display active candidate
-ACTIVE_CANDIDATE="Unknown"
-if command -v python3 >/dev/null 2>&1; then
-    ACTIVE_CANDIDATE="$(python3 -c "import json,sys; p=json.load(open(sys.argv[1], encoding='utf-8')); print(f\"{p.get('identity',{}).get('full_name','Unknown')} ({p.get('identity',{}).get('email','')})\")" "$PROFILE_PATH" 2>/dev/null || echo 'Unknown')"
-fi
-echo "[OK] Active Candidate Profile: $ACTIVE_CANDIDATE"
-
-# 9. Verify selected CV exists
-if [ -f "$CV_PATH" ]; then
-    echo "[OK] CV verified: $CV_INPUT"
-    case "${CV_PATH##*.}" in
-        pdf|PDF)
-            if command -v pdftotext >/dev/null 2>&1 && pdftotext -f 1 -l 1 "$CV_PATH" - >/dev/null 2>&1; then
-                echo "[OK] CV readable for first-chat bootstrap"
-            else
-                echo "[WARNING] PDF exists but could not be parsed with pdftotext."
-                WARNINGS=$((WARNINGS + 1))
-            fi
-            ;;
-        *)
-            echo "[OK] CV file available for first-chat bootstrap"
-            ;;
-    esac
-else
-    echo "[WARNING] CV not found at $CV_INPUT."
-    WARNINGS=$((WARNINGS + 1))
-fi
-
-if command -v python3 >/dev/null 2>&1 && python3 -c "import json,sys; json.load(open(sys.argv[1], encoding='utf-8'))" "$PROFILE_PATH" >/dev/null 2>&1; then
-    echo "[OK] Active profile JSON parsed for first-chat bootstrap"
-else
-    echo "[WARNING] Active profile JSON could not be parsed."
-    WARNINGS=$((WARNINGS + 1))
-fi
-
-# 10. Verify single-source layout (AGENTS.md policy, ops-data state, portfolio assets)
+# 9. Verify single-source layout (AGENTS.md policy, ops-data state, portfolio assets)
 for d in "$REPO_ROOT/ops-data" "$REPO_ROOT/portfolio" "$REPO_ROOT/portfolio/cv"; do
     [ -d "$d" ] || { echo "[WARNING] Missing directory: $d"; WARNINGS=$((WARNINGS + 1)); }
 done
 echo "[OK] Layout verified: AGENTS.md + ops-data/ (state) + portfolio/ (profile & CV)"
 
-# 10b. Show the ATS authorization cap configured in the database
+# 10. Show the ATS authorization cap configured in the database
 if command -v sqlite3 >/dev/null 2>&1 && [ -f "$DB_PATH" ]; then
     ATS_CAP="$(sqlite3 "$DB_PATH" "SELECT value FROM settings WHERE key='cap_apply_portal';" 2>/dev/null || true)"
     if [ -n "$ATS_CAP" ]; then
@@ -167,16 +127,18 @@ fi
 echo
 echo "==================================================="
 if [ "$WARNINGS" -eq 0 ]; then
-    echo "  Initialization Complete! Project is ready."
+    echo "  Environment ready."
 else
-    echo "  Initialization Complete with $WARNINGS warning(s)."
+    echo "  Environment ready with $WARNINGS warning(s)."
 fi
 echo "==================================================="
+echo
+echo "Next step:"
+echo "  Type \`init\` in OpenCode. The agent asks a short set of questions,"
+echo "  then writes portfolio/profile.json and builds your master CV."
 echo
 echo "Useful commands:"
 echo "  Database inspection:  sqlite3 \"ops-data/career.sqlite\" \".tables\""
 echo "  Run validation suite: bash ./ops-data/test_validation.sh"
 echo "  Build master CV:      python3 portfolio/cv/build_cv.py"
 echo "  Operational rules:    AGENTS.md"
-echo "  First-chat bootstrap: read the profile source and CV, then propose profile/CV improvements for approval"
-echo

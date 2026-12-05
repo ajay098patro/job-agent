@@ -99,6 +99,16 @@ session.json
 **/cv/pwc/build/
 **/cv/pwc/*.pdf
 
+# --- Personal Candidate Assets (never commit a real person's data) ---
+# A clone starts empty; `init` creates these locally.
+portfolio/profile.json
+portfolio/profile-pending.json
+portfolio/cv/master.tex
+portfolio/cv/*.pdf
+portfolio/cv/out/
+portfolio/cv/pwc/
+ops-data/companion-chat.md
+
 # --- Environment Variables, Secrets & Local Overrides ---
 .env
 .env.local
@@ -109,8 +119,6 @@ session.json
 credentials.json
 token.json
 profile.local.json
-portfolio/profile.json
-ops-data/companion-chat.md
 mcp_config.json
 mcp_config.local.json
 .mcp.json
